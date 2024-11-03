@@ -11,3 +11,5 @@ else
 	alias ll='eza -al -snew --icons=auto'
 fi
 alias vi='nvim'
+alias fw_dev='kubectl --cluster arn:aws:eks:eu-central-1:654654313012:cluster/dev-eu-central-1 --namespace rabbitmq port-forward rabbitmq-1 5672:5672'
+alias temporal_dev='temporal server start-dev'

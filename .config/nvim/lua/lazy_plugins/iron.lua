@@ -16,7 +16,7 @@ local function setup()
         python = {
           format = require("iron.fts.common").bracketed_paste,
           -- command = require('iron.fts.python').ipython,
-          command = { "ipython", "--no-autoindent" },
+          command = { "ipython" },
         },
       },
       -- repl_open_cmd = require('iron.view').curry.right(60),

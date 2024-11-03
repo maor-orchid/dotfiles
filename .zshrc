@@ -112,10 +112,8 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 ##################
 export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extensions"
 export PYENV_ROOT="$HOME/.pyenv"
-if [ -d ${PYENV_ROOT} ] ; then
-	eval "$(pyenv init --path)"
-	eval "$(pyenv init -)"
-fi
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
 
 
 ##################

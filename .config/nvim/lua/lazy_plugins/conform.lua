@@ -32,11 +32,13 @@ return {
     },
     formatters_by_ft = {
       json = { 'fixjson' },
+      jsonl = { 'jq' },
       python = { 'ruff_format', 'ruff_fix' },
       bash = { 'beautysh' },
       yaml = { 'yamlfmt' },
-      sql = { 'sqlfluff' },
+      sql = { 'sqlfmt' },
       lua = { "stylua" },
+      toml = { "taplo" },
     },
 
   },

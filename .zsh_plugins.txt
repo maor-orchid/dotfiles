@@ -18,7 +18,7 @@ romkatv/powerlevel10k path:powerlevel10k.zsh-theme
 ### Tools
 
 agkozak/zsh-z path:zsh-z.plugin.zsh
-linnnus/autovenv path:autovenv.plugin.zsh
+#linnnus/autovenv path:autovenv.plugin.zsh
 Aloxaf/fzf-tab path:fzf-tab.plugin.zsh
 ohmyzsh/ohmyzsh path:plugins/ssh-agent
 

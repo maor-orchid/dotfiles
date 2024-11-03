@@ -11,13 +11,14 @@ return {
       })
     end,
   },
-  {
-    'LunarVim/bigfile.nvim',
-    opts = {
-      filesize = 2,
-      pattern = { '*' },
-    },
-  },
+  -- {
+  --   'LunarVim/bigfile.nvim',
+  --   opts = {
+  --     filesize = 1,
+  --     pattern = { '*' },
+  --   },
+  -- },
+  {'pteroctopus/faster.nvim'},
   {
     "folke/flash.nvim",
     event = "VeryLazy",

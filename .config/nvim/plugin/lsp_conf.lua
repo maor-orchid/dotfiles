@@ -46,57 +46,49 @@ local function setup_servers()
       },
     },
   }
-  -- configs['pylyzer'] = {
-  --   root_dir = function(filename)
-  --     local util = require('lspconfig.util')
-  --     local root = util.root_pattern('pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', 'Pipfile')(filename)
-  --     if root then
-  --       return root
-  --     end
-  --     root = util.find_git_ancestor(filename)
-  --     if root then
-  --       return root
-  --     end
-  --     return vim.fs.dirname(filename)
-  --   end,
-  --   settings = {
-  --     python = {
-  --       checkOnType = false,
-  --       diagnostics = true,
-  --       inlayHints = true,
-  --       smartCompletion = true
-  --     },
-  --   },
-  -- }
-  -- configs['rust_analyzer'] = {
-  --   settings = {
-  --     ["rust-analyzer"] = {
-  --       rustfmt = {
-  --         rangeFormatting = {
-  --           enable = true
-  --         },
-  --       },
-  --     },
-  --   },
-  -- }
+  configs['ruff'] = {
+    init_options = {
+      settings = {
+        lint = {
+          enable = true,
+          select = { 'I', 'PL' },
+          ignore = { 'PLR' },
+        },
+        format = {
+          enable = true
+        }
+      }
+
+    }
+  }
   configs['basedpyright'] = {
     settings = {
       basedpyright = {
+        disableOrganizeImports = true,
         analysis = {
-          typeCheckingMode = 'off',
+          typeCheckingMode = 'recommended',
           diagnosticSeverityOverrides = {
-            strictDictionaryInference     = 'warning',
-            reportMissingImports          = 'error',
-            reportUndefinedVariable       = 'error',
-            reportUnusedExpression        = 'warning',
-            reportCallIssue               = 'error',
-            reportIndexIssue              = 'error',
-            reportUnhashable              = 'error',
-            reportUnusedExcept            = 'error',
-            reportPossiblyUnboundVariable = 'error',
-            reportDuplicateImport         = 'error',
-            reportUnusedImport            = 'warning',
-            reportUnusedVariable          = 'warning',
+            strictDictionaryInference           = 'warning',
+            reportMissingImports                = 'error',
+            reportUndefinedVariable             = 'error',
+            reportUnusedExpression              = 'warning',
+            reportCallIssue                     = 'error',
+            reportIndexIssue                    = 'error',
+            reportUnhashable                    = 'error',
+            reportUnusedExcept                  = 'error',
+            reportPossiblyUnboundVariable       = 'error',
+            reportDuplicateImport               = 'error',
+            reportUnusedImport                  = 'warning',
+            reportUnusedVariable                = 'warning',
+            reportDeprecated                    = false,
+            reportImplicitOverride              = false,
+            reportUnknownVariableType           = false,
+            reportOptionalMemberAccess          = false,
+            reportUnusedCallResult              = false,
+            reportAny                           = false,
+            reportUninitializedInstanceVariable = false,
+            reportExplicitAny                   = false,
+            reportCallInDefaultInitializerA     = false,
           }
         }
       }
@@ -174,7 +166,7 @@ local function setup_servers()
   -- configs['sqlls'] = {
   --   -- single_file_support = true,
   -- }
-  configs['gopls'] ={}
+  configs['gopls'] = {}
   -- configs['graphql'] = {}
   configs['lua_ls'] = {
     settings = {
@@ -251,8 +243,8 @@ require('mason-lspconfig').setup({
 -- Add additional capabilities supported by nvim-cmp
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.foldingRange = {
-    dynamicRegistration = false,
-    lineFoldingOnly = true
+  dynamicRegistration = false,
+  lineFoldingOnly = true
 }
 capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities(capabilities))
 -- [Additional capabilities customization]

@@ -13,7 +13,7 @@ fi
 ##################
 #    EXPORTS    ##
 ##################
-export PATH="$HOME/bin:$PYENV_ROOT/bin:$PATH"
+export PATH="$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:$PATH"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"
 export HISTFILE=~/.zsh_history
 export HISTSIZE=100000
@@ -114,6 +114,7 @@ export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extension
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
+eval "$(jenv init -)"
 
 
 ##################

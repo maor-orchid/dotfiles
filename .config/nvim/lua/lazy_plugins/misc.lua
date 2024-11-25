@@ -266,19 +266,19 @@ return {
   },
 
   -- ts query builder
-  -- {
-  --   'ziontee113/query-secretary',
-  --   keys = {
-  --     {
-  --       '<leader>z',
-  --       function()
-  --         require('query-secretary').query_window_initiate()
-  --       end,
-  --       noremap = true,
-  --       desc = 'query secretary',
-  --     },
-  --   },
-  -- },
+  {
+    'ziontee113/query-secretary',
+    keys = {
+      {
+        '<leader>z',
+        function()
+          require('query-secretary').query_window_initiate()
+        end,
+        noremap = true,
+        desc = 'query secretary',
+      },
+    },
+  },
   {
     'windwp/nvim-autopairs',
     config = function()

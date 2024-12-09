@@ -1,11 +1,3 @@
-local function mason_post_install(pkg, _)
-  if pkg.name ~= 'python-lsp-server' then
-    return
-  end
-
-  vim.notify('Restart and run :PylspInstall python-lsp-ruff', vim.log.levels.WARN)
-end
-
 return {
   { 'neovim/nvim-lspconfig' },
   -- update language servers
@@ -16,7 +8,6 @@ return {
     cmd = { 'Mason', 'MasonInstall', 'MasonUninstall' },
     config = function()
       require('mason').setup()
-      require('mason-registry'):on('package:install:success', vim.schedule_wrap(mason_post_install))
     end,
   },
   {

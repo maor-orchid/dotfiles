@@ -4,6 +4,7 @@ return {
   keys = {
     { '<leader>fd', '<cmd>FzfLua lsp_document_diagnostics<cr>', desc = 'Document diagnostics' },
     { '<leader>pp', '<cmd>FzfLua files<cr>',                    desc = 'Find files' },
+    { '<leader>bf', '<cmd>FzfLua buffers<cr>',                desc = 'Buffers' },
     { '<leader>fg', '<cmd>FzfLua live_grep_glob<cr>',           desc = 'Grep' },
     { '<leader>fh', '<cmd>FzfLua help_tags<cr>',                desc = 'Help' },
     -- { '<leader>gs', '<cmd>FzfLua git_status<cr>',               desc = 'Git Status' },
@@ -61,7 +62,24 @@ return {
           },
           preview_pager = [[delta -n --hunk-header-style="omit" --file-style="omit"]],
         }
-      }
+      },
+      buffers = {
+        prompt        = 'Buffers❯ ',
+        file_icons    = true, -- show file icons?
+        color_icons   = true, -- colorize file|git icons
+        sort_lastused = true, -- sort buffers() by last used
+        show_unloaded = true, -- show unloaded buffers
+        cwd_only      = false, -- buffers for the cwd only
+        cwd           = nil, -- buffers list for a given dir
+        actions       = {
+          -- actions inherit from 'actions.buffers' and merge
+          -- by supplying a table of functions we're telling
+          -- fzf-lua to not close the fzf window, this way we
+          -- can resume the buffers picker on the same window
+          -- eliminating an otherwise unaesthetic win "flash"
+          ["ctrl-x"] = { fn = actions.buf_del, reload = true },
+        }
+      },
     })
   end,
 }

@@ -3,12 +3,12 @@ return {
     'nvim-lualine/lualine.nvim',
     dependencies = {
       'tzachar/local-highlight.nvim',
-       'AndreM222/copilot-lualine',
+      'AndreM222/copilot-lualine',
     },
     config = function()
       -- load	lualine
       require('lualine').setup({
-        extensions = {'trouble', 'fugitive', 'lazy','mason'},
+        extensions = { 'trouble', 'fugitive', 'lazy', 'mason' },
         options = {
           icons_enabled = true,
           theme = 'tokyonight',
@@ -22,16 +22,41 @@ return {
           },
 
           lualine_x = {
+            { "aerial" },
             { 'copilot', show_colors = true },
             'encoding',
             'fileformat',
             'filetype',
           },
           lualine_y = {
-            'progress',
-            function()
-              return string.format('match count: %2d', require('local-highlight').match_count())
-            end,
+            {
+              "aerial",
+              -- The separator to be used to separate symbols in status line.
+              sep = " ) ",
+
+              -- The number of symbols to render top-down. In order to render only 'N' last
+              -- symbols, negative numbers may be supplied. For instance, 'depth = -1' can
+              -- be used in order to render only current symbol.
+              depth = 0,
+
+              -- When 'dense' mode is on, icons are not rendered near their symbols. Only
+              -- a single icon that represents the kind of current symbol is rendered at
+              -- the beginning of status line.
+              dense = false,
+
+              -- The separator to be used to separate symbols in dense mode.
+              dense_sep = ".",
+
+              -- Color the symbol icons.
+              colored = true,
+            },
+
+            {
+              'progress',
+              function()
+                return string.format('match count: %2d', require('local-highlight').match_count())
+              end,
+            }
           },
           lualine_z = {
             'searchcount',

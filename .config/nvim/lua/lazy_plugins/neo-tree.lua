@@ -25,6 +25,5 @@ return {
       }
     })
     vim.keymap.set("n", "<c-n>", ":Neotree toggle filesystem reveal left<CR>", {})
-    vim.keymap.set("n", "<leader>bf", ":Neotree buffers reveal float<CR>", {})
   end,
 }

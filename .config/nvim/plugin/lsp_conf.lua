@@ -39,6 +39,7 @@ local function setup_servers()
   local configs = {}
   -- configs['cssls'] = {}
   configs['vimls'] = {}
+  configs['helm_ls'] = {}
   configs['yamlls'] = {
     settings = {
       yaml = {
@@ -51,8 +52,6 @@ local function setup_servers()
       settings = {
         lint = {
           enable = true,
-          select = { 'I', 'PL' },
-          ignore = { 'PLR' },
         },
         format = {
           enable = true
@@ -88,81 +87,12 @@ local function setup_servers()
             reportAny                           = false,
             reportUninitializedInstanceVariable = false,
             reportExplicitAny                   = false,
-            reportCallInDefaultInitializerA     = false,
+            reportCallInDefaultInitializer      = false,
           }
         }
       }
     }
   }
-  -- configs['pylsp'] = {
-  --   root_dir = function(filename, bufnr)
-  --     local util = require('lspconfig.util')
-  --     local root = util.root_pattern('pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', 'Pipfile')(filename)
-  --     if root then
-  --       return root
-  --     end
-  --     root = util.find_git_ancestor(filename)
-  --     if root then
-  --       return root
-  --     end
-  --     return vim.fs.dirname(filename)
-  --   end,
-  --   settings = {
-  --     pylsp = {
-  --       configurationSources = { 'flake8' },
-  --       plugins = {
-  --         -- make sure to install with PylspInstall python-lsp-ruff
-  --         ruff = {
-  --           enabled = true,
-  --           extendSelect = { 'I' },
-  --           ignore = {},
-  --           lineLength = 160,
-  --           format = { "I" },
-  --         },
-  --         jedi_completion = {
-  --           enabled = true,
-  --           fuzzy = true,
-  --         },
-  --         rope_rename = {
-  --           enabled = false
-  --         },
-  --         jedi_rename = {
-  --           enabled = false,
-  --         },
-  --         pylsp_rope = {
-  --           rename = {
-  --             enabled = true
-  --           }
-  --         },
-  --
-  --         jedi_hover = { enabled = true },
-  --         jedi_references = { enabled = true },
-  --         jedi_signature_help = { enabled = true },
-  --         jedi_symbols = { enabled = true, all_scopes = true },
-  --         pycodestyle = { enabled = false },
-  --         autopep8 = { enabled = false },
-  --         flake8 = {enabled = false },
-  --         mypy = { enabled = false },
-  --         pyflakes = { enabled = false },
-  --         isort = { enabled = false },
-  --         yapf = { enabled = false },
-  --         pylint = { enabled = false },
-  --         pydocstyle = { enabled = false },
-  --         mccabe = {enabled = false, threshold = 25},
-  --         preload = { enabled = false },
-  --         rope_completion = { enabled = false },
-  --         -- rope_autoimport = {
-  --         --   enabled = true,
-  --         --
-  --         --   code_actions = { enabled = true },
-  --         --   completions = { enabled = true }
-  --         -- }
-  --       }
-  --
-  --     }
-  --   }
-  -- }
-
   -- configs['sqlls'] = {
   --   -- single_file_support = true,
   -- }

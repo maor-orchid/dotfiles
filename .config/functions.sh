@@ -1,5 +1,6 @@
 function update_nvim()
 {
+	mkdir -p ~/nvim-macos-arm64
 	pushd ~/nvim-macos-arm64
 	rm -rf ~/nvim-macos-arm64/backup
 	mkdir -p ~/nvim-macos-arm64/backup
@@ -7,5 +8,6 @@ function update_nvim()
 	curl -L -o nvim-macos.tar.gz https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz
 	xattr -c ./nvim-macos.tar.gz
 	tar xzvf nvim-macos.tar.gz -C ~
+	mkdir -p ~/bin && [ ! -L ~/bin/nvim ] && [ -e ~/nvim-macos-arm64/bin/nvim ] && ln -s ~/nvim-macos-arm64/bin/nvim ~/bin/nvim && echo "Link created" || echo "Link already exists or target not found"
 	popd
 }

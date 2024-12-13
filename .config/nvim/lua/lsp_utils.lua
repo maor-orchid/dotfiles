@@ -41,36 +41,15 @@ function M.on_attach(client, bufnr)
   buf_set_keymap('n', 'gs', '<Cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
   buf_set_keymap('n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
   buf_set_keymap('n', 'gr', '<Cmd>FzfLua lsp_references<CR>', opts)
-  buf_set_keymap('n', '<leader>k', '<cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
+  buf_set_keymap('o', '<leader>k', '<cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
   buf_set_keymap('n', '<leader>wa', '<cmd>lua vim.lsp.buf.add_workspace_folder()<CR>', opts)
   buf_set_keymap('n', '<leader>wr', '<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>', opts)
   buf_set_keymap('n', '<leader>wl', '<cmd>lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))<CR>', opts)
   buf_set_keymap('n', '<leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', opts)
 
-  buf_set_keymap('n', '<leader>e', '<cmd>lua vim.lsp.diagnostic.get_line_diagnostics()<CR>', opts)
   buf_set_keymap('n', 'dp', '<cmd>lua vim.diagnostic.goto_prev({float = false, severity = { min = vim.diagnostic.severity.HINT }})<CR>', opts)
   buf_set_keymap('n', 'dn', '<cmd>lua vim.diagnostic.goto_next({float = false, severity = { min = vim.diagnostic.severity.HINT }})<CR>', opts)
   buf_set_keymap('n', '<leader>q', '<cmd>lua vim.diagnostic.setloclist()<CR>', opts)
-
-  vim.keymap.set({ 'n', 'v' }, '<leader>ca', function()
-    require('fzf-lua').lsp_code_actions {
-      winopts = {
-        title = "Code actions",
-        relative = 'cursor',
-        row = 0,
-        width = 0.8,
-        height = 0.7,
-        preview = {
-          title = 'Changes',
-          title_pos = 'Center',
-          -- border = 'noborder',
-          layout = "vertical",
-          vertical = "up"
-        },
-        -- preview = { vertical = 'up:70%' },
-      }
-    }
-  end, opts)
 
 
   -- mark semantic

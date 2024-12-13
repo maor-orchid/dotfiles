@@ -1,7 +1,7 @@
-local vim = vim
-
-vim.keymap.set('n', '<leader>z', ':SimpleZoomToggle<CR>')
 return {
-    "fasterius/simple-zoom.nvim",
-    config = true,
+  "fasterius/simple-zoom.nvim",
+  config = true,
+  keys = {
+    { '<leader>z', '<cmd>SimpleZoomToggle<cr>', desc = 'toggle zoom on split' },
+  }
 }

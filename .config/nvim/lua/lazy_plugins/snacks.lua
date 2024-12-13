@@ -5,9 +5,22 @@ return {
   },
   priority = 1000,
   lazy = false,
-  ---@type snacks.Config
   opts = {
-    bigfile = { enabled = true },
+    bigfile = {
+      enabled = true,
+      notify = true,            -- show notification when big file detected
+      size = 1.5 * 1024 * 1024, -- 1.5MB
+      -- Enable or disable features when big file detected
+      ---@param ctx {buf: number, ft:string}
+      setup = function(ctx)
+        vim.cmd([[NoMatchParen]])
+        Snacks.util.wo(0, { foldmethod = "manual", statuscolumn = "", conceallevel = 0 })  ---@diagnostic disable-line
+        vim.b.minianimate_disable = true
+        vim.schedule(function()
+          vim.bo[ctx.buf].syntax = ctx.ft
+        end)
+      end,
+    },
     bufdelete = { enabled = true },
     debug = { enabled = false },
     git = { enabled = false },
@@ -20,7 +33,7 @@ return {
     },
     quickfile = { enabled = false },
     rename = { enabled = false },
-    statuscolumn = { enabled = true },
+    statuscolumn = { enabled = false },
     terminal = { enabled = false },
     toggle = { enabled = false },
     win = { enabled = true },

@@ -1,16 +1,6 @@
 local vim = vim
 
 
--- Debug prints
-vim.keymap.set("n", "<Leader>d", function() return require('debugprint').debugprint() end,
-  { expr = true, desc = "Debug line below" })
-vim.keymap.set("n", "<Leader>D", function() return require('debugprint').debugprint({ above = true }) end,
-  { expr = true, desc = 'Debug line above' })
-vim.keymap.set('n', '<leader>v', function() return require("debugprint").debugprint({ variable = true }) end,
-  { expr = true, desc = 'Variable debug line below' })
-vim.keymap.set('n', '<leader>V',
-  function() return require("debugprint").debugprint({ above = true, variable = true }) end,
-  { expr = true, desc = 'Variable debug line above' })
 
 -- Remove silent from ; : mapping, so that : shows up in command mode
 vim.keymap.set({ 'n', 'v' }, ';', ':', { silent = false })
@@ -35,7 +25,4 @@ vim.keymap.set('n', 'C', '<Cmd>b#<cr>')
 -- David-Kunz/treesitter-unit
 vim.keymap.set({ 'x', 'o' }, 'iu', ':lua require"treesitter-unit".select()<CR>')
 vim.keymap.set({ 'x', 'o' }, 'au', ':lua require"treesitter-unit".select(true)<CR>')
-
--- undo
--- vim.keymap.set('n', '<F5>', '<Cmd>MundoToggle<cr>')
 

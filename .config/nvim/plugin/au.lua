@@ -1,14 +1,5 @@
 local misc = vim.api.nvim_create_augroup('Misc', { clear = true })
 
--- vim.api.nvim_create_autocmd('BufWritePost', {
---   group = misc,
---   pattern = 'plugins.lua',
---   callback = function()
---     require('packer').compile()
---     dump('compiled packer')
---   end
--- })
---
 -- highligh on yank
 vim.api.nvim_create_autocmd('TextYankPost', {
   group = misc,
@@ -64,48 +55,8 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
---[[ local magma = vim.api.nvim_create_augroup("magma", {clear = true})
-
-vim.api.nvim_create_autocmd({'BufRead', 'BufNewFile'}, {
-  group = magma,
-  pattern = '*.jupyter',
-  callback = 'MyMagmaInit',
-})
-vim.api.nvim_create_autocmd('BufWrite', {
-  group = magma,
-  pattern = '*.jupyter',
-  callback = function()
-    vim.cmd('MagmaSave')
-  end
-}) ]]
 
 local filetypes = vim.api.nvim_create_augroup('FileTypes', { clear = true })
-vim.api.nvim_create_autocmd('FileType', {
-  group = filetypes,
-  pattern = { 'cpp', 'h', 'c', 'cu', 'proto', 'hpp' },
-  callback = function()
-    vim.bo.cinoptions = ':0,p0,t0,l1,g0,(0,W8,m1 cinwords=if,else,while,do,for,switch,case'
-    vim.bo.formatoptions = 'tcqrl'
-    vim.bo.cinkeys = '0{,0},0),0#,!^F,o,O,e,:'
-    vim.bo.cindent = true
-    vim.g.showmatch = true
-    vim.bo.expandtab = false
-    vim.bo.tabstop = 8
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  group = filetypes,
-  pattern = { 'java' },
-  callback = function()
-    vim.cmd('ab <buffer> sop System.out.println')
-    vim.bo.formatoptions = 'tcqr'
-    vim.bo.cindent = true
-    vim.bo.showmatch = true
-    vim.bo.expandtab = false
-    vim.bo.tabstop = 8
-  end,
-})
 
 vim.api.nvim_create_autocmd('FileType', {
   group = filetypes,

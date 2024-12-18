@@ -6,14 +6,14 @@ return {
       normal = {
         plain_below = '<leader>d',
         plain_above = '<leader>D',
-        variable_below = '<leader>vd',
-        variable_above = '<leader>vD',
+        variable_below = '<leader>v',
+        variable_above = '<leader>V',
       },
       visual = {
         plain_below = '<leader>d',
         plain_above = '<leader>D',
-        variable_below = '<leader>vd',
-        variable_above = '<leader>vD',
+        variable_below = '<leader>v',
+        variable_above = '<leader>V',
       },
     },
     commands = {

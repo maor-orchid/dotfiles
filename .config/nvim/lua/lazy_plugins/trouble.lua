@@ -7,5 +7,5 @@ return {
     { "<leader>xq", "<cmd>Trouble qflist toggle<cr>",                   desc = "Quickfix List (Trouble)" },
     { "<leader>ff", "<cmd>Trouble symbols toggle<cr>",                  desc = "Show functions in file" },
   },
-  opts = {}, -- for default options, refer to the configuration section for custom setup.
+  config = true, -- for default options, refer to the configuration section for custom setup.
 }

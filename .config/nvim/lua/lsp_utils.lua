@@ -40,7 +40,7 @@ function M.on_attach(client, bufnr)
   local opts = { noremap = true, silent = true }
   buf_set_keymap('n', 'gs', '<Cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
   buf_set_keymap('n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
-  buf_set_keymap('n', 'gr', '<Cmd>FzfLua lsp_references<CR>', opts)
+  buf_set_keymap('n', 'gr', '<Cmd>Telescope lsp_references<CR>', opts)
   buf_set_keymap('o', '<leader>k', '<cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
   buf_set_keymap('n', '<leader>wa', '<cmd>lua vim.lsp.buf.add_workspace_folder()<CR>', opts)
   buf_set_keymap('n', '<leader>wr', '<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>', opts)

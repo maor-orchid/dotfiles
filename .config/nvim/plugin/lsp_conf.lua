@@ -54,7 +54,7 @@ local function setup_servers()
           enable = true,
         },
         format = {
-          enable = true
+          enable = true,
         }
       }
 

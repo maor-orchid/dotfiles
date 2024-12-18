@@ -187,5 +187,5 @@ function Format_sql_operator(...)
 end
 
 local opts = { noremap = true, silent = true }
-vim.api.nvim_set_keymap('n', '<leader>sf', '<cmd>lua Format_sql_operator()<CR>', opts)
-vim.api.nvim_set_keymap('v', '<leader>sf', '<cmd>lua Format_sql_operator()<CR>', opts)
+vim.api.nvim_set_keymap('n', '<leader>fs', '<cmd>lua Format_sql_operator()<CR>', opts)
+vim.api.nvim_set_keymap('v', '<leader>fs', '<cmd>lua Format_sql_operator()<CR>', opts)

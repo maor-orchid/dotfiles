@@ -28,9 +28,9 @@ vim.keymap.set('n', '<space>', '<CMD>nohlsearch<CR>', { silent = true })
 
 
 -- move between buffers
-vim.keymap.set('n', '<C-l>', '<Cmd>bnext<cr>')
-vim.keymap.set('n', '<C-j>', '<Cmd>bprev<cr>')
-vim.keymap.set('n', '<C-k>', '<Cmd>b#<cr>')
+-- vim.keymap.set('n', '<C-l>', '<Cmd>bnext<cr>')
+-- vim.keymap.set('n', '<C-j>', '<Cmd>bprev<cr>')
+vim.keymap.set('n', 'C', '<Cmd>b#<cr>')
 
 -- David-Kunz/treesitter-unit
 vim.keymap.set({ 'x', 'o' }, 'iu', ':lua require"treesitter-unit".select()<CR>')
@@ -39,26 +39,3 @@ vim.keymap.set({ 'x', 'o' }, 'au', ':lua require"treesitter-unit".select(true)<C
 -- undo
 -- vim.keymap.set('n', '<F5>', '<Cmd>MundoToggle<cr>')
 
-
--- buf_set_keymap('n', 'gr', '<cmd>lua require("telescope.builtin").lsp_references()<CR>', opts)
--- DAP
--- <F12>
-vim.keymap.set('n', '<F5>', function() require('dap').continue() end, { desc = 'DAP Continue' })
-vim.keymap.set('n', '<F14>', function() require('dap').step_over() end, { desc = 'DAP Step Over' })
-vim.keymap.set('n', '<F13>', function() require('dap').step_into() end, { desc = 'DAP Step Into' })
-vim.keymap.set('n', '<F15>', function() require('dap').step_out() end, { desc = 'DAP Step Out' })
-vim.keymap.set('n', '<Leader>b', function() require('dap').toggle_breakpoint() end, { desc = 'DAP Toggle Breakpoint' })
-vim.keymap.set('n', '<Leader>B', function() require('dap').set_breakpoint() end, { desc = 'DAP Set Breakpoint' })
-vim.keymap.set('n', '<Leader>lp', function() require('dap').set_breakpoint(nil, nil, vim.fn.input('Log point message: ')) end, { desc = 'DAP Set Log Point' })
-vim.keymap.set('n', '<Leader>dr', function() require('dap').repl.open() end, { desc = 'DAP Open REPL' })
-vim.keymap.set('n', '<Leader>dl', function() require('dap').run_last() end, { desc = 'DAP Run Last' })
-vim.keymap.set({ 'n', 'v' }, '<Leader>dh', function() require('dap.ui.widgets').hover() end, { desc = 'DAP Hover' })
-vim.keymap.set({ 'n', 'v' }, '<Leader>dp', function() require('dap.ui.widgets').preview() end, { desc = 'DAP Preview' })
-vim.keymap.set('n', '<Leader>df', function()
-  local widgets = require('dap.ui.widgets')
-  widgets.centered_float(widgets.frames)
-end, { desc = 'DAP Frames' })
-vim.keymap.set('n', '<Leader>ds', function()
-  local widgets = require('dap.ui.widgets')
-  widgets.centered_float(widgets.scopes)
-end, { desc = 'DAP Scopes' })

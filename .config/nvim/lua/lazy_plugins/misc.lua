@@ -291,12 +291,12 @@ return {
       })
     end,
   },
-  {
-    'rcarriga/nvim-notify',
-    config = function()
-      vim.notify = require('notify')
-    end,
-  },
+  -- {
+  --   'rcarriga/nvim-notify',
+  --   config = function()
+  --     vim.notify = require('notify')
+  --   end,
+  -- },
 
   {
     'tzachar/highlight-undo.nvim',

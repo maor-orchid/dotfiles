@@ -21,7 +21,8 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.runtimepath:prepend(lazypath)
 
-require('vim_opts')
+require('config.vim_opts')
+require('config.keymaps')
+require('config.autocmds')
 require('plugins')
-require('misc')
-require('dap-python').setup('python3')
+require('lsp')

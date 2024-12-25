@@ -1,4 +1,3 @@
-local vim = vim
 local lspconfig = require('lspconfig')
 local lsp_utils = require('lsp_utils')
 
@@ -38,7 +37,6 @@ local function setup_servers()
 
   local configs = {}
   -- configs['cssls'] = {}
-  configs['vimls'] = {}
   configs['helm_ls'] = {}
   configs['yamlls'] = {
     settings = {
@@ -138,20 +136,6 @@ local function setup_servers()
       },
     },
   }
-  -- configs['tsserver'] = {
-  --   settings = {
-  --     tsserver = {
-  --       -- filetypes = { "sh", "zsh" };
-  --     },
-  --   },
-  -- }
-  -- configs['html'] = {
-  --   settings = {
-  --     html = {
-  --       filetypes = { 'html', 'css' },
-  --     },
-  --   },
-  -- }
   return configs
 end
 

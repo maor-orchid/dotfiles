@@ -88,7 +88,7 @@ local function setup()
       ['<Tab>'] = cmp.mapping(function(fallback)
         if cmp.visible() then
           cmp.select_next_item({ behavior = cmp.SelectBehavior.Insert }, { 'i', 'c' })
-        elseif vim.snippet.active({direction = 1}) then
+        elseif vim.snippet.active({ direction = 1 }) then
           vim.snippet.jump(1)
         else
           fallback()
@@ -97,7 +97,7 @@ local function setup()
       ['<S-Tab>'] = cmp.mapping(function(fallback)
         if cmp.visible() then
           cmp.select_prev_item({ behavior = cmp.SelectBehavior.Insert }, { 'i', 'c' })
-        elseif vim.snippet.active({direction = -1}) then
+        elseif vim.snippet.active({ direction = -1 }) then
           vim.snippet.jump(-1)
         else
           fallback()
@@ -105,11 +105,6 @@ local function setup()
       end, { 'i', 'c' }),
     },
     formatting = {
-      -- format = lspkind.cmp_format({
-      --   mode = "symbol",
-      --   max_width = 80,
-      --   symbol_map = { copilot = "" }
-      -- }),
       format = function(entry, vim_item)
         vim_item.kind = lspkind.symbolic(vim_item.kind, { mode = 'symbol' })
         vim_item.menu = source_mapping[entry.source.name]
@@ -158,7 +153,7 @@ local function setup()
         },
       },
       -- {name = 'copilot' },
-      {name = 'supermaven'},
+      { name = 'supermaven' },
       { name = 'nvim_lsp' },
       { name = 'nvim_lua' },
       { name = 'nvim_lsp_signature_help' },
@@ -241,7 +236,7 @@ end
 
 -- vim.api.nvim_set_hl(0, "CmpItemKindCopilot", {fg ="#6CC644"})
 
-vim.api.nvim_set_hl(0, "CmpItemKindSupermaven", {fg ="#6CC644"})
+vim.api.nvim_set_hl(0, "CmpItemKindSupermaven", { fg = "#6CC644" })
 return {
   {
 

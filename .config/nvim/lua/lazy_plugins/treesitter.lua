@@ -1,8 +1,9 @@
+---@diagnostic disable: missing-fields
 local function setup()
   require('nvim-treesitter.configs').setup({
     indent = {
       enable = true,
-      disable = { 'py', 'python' },
+      -- disable = { 'py', 'python' },
     },
     highlight = {
       enable = true, -- false will disable the whole extension
@@ -17,24 +18,21 @@ local function setup()
       enable = true,
       keymaps = {                    -- mappings for incremental selection (visual mappings)
         -- init_selection = 'gnn', -- maps in normal mode to init the node/scope selection
-        node_incremental = '<M-k>',  -- increment to the upper named parent
-        scope_incremental = '<M-i>', -- increment to the upper scope (as defined in locals.scm)
-        node_decremental = '<M-j>',  -- decrement to the previous node
+        -- node_incremental = '<SPACE>',  -- increment to the upper named parent
+        scope_incremental = '<SPACE>', -- increment to the upper scope (as defined in locals.scm)
+        node_decremental = '<BS>',  -- decrement to the previous node
       },
     },
     refactor = {
       highlight_definitions = {
-        enable = false,
-        clear_on_cursor_move = false,
+        enable = true,
+        clear_on_cursor_move = true,
       },
       highlight_current_scope = {
         enable = false,
       },
       smart_rename = {
         enable = false,
-        --[[ keymaps = {
-          smart_rename = 'gt',          -- mapping to rename reference under cursor
-        }, ]]
       },
       navigation = {
         enable = false,
@@ -43,10 +41,6 @@ local function setup()
     textobjects = {
       lsp_interop = {
         enable = true,
-        --[[ peek_definition_code = {
-          ["df"] = "@function.outer",
-          ["dF"] = "@class.outer",
-        }, ]]
       },
       select = {
         enable = true,
@@ -58,33 +52,33 @@ local function setup()
           ['ic'] = '@class.inner',
         },
       },
-      -- swap = {
-      --   enable = false,
-      --   swap_next = {
-      --     ['<leader>gs'] = '@parameter.inner',
-      --   },
-      --   swap_previous = {
-      --     ['<leader>gS'] = '@parameter.inner',
-      --   },
-      -- },
-      move = {
+      swap = {
         enable = true,
-        goto_next_start = {
-          [']m'] = '@function.outer',
-          [']]'] = '@class.outer',
+        swap_next = {
+          ['<leader>gs'] = '@parameter.inner',
         },
-        goto_next_end = {
-          [']M'] = '@function.outer',
-          [']['] = '@class.outer',
+        swap_previous = {
+          ['<leader>gS'] = '@parameter.inner',
         },
-        goto_previous_start = {
-          ['[m'] = '@function.outer',
-          ['[['] = '@class.outer',
-        },
-        goto_previous_end = {
-          ['[M'] = '@function.outer',
-          ['[]'] = '@class.outer',
-        },
+      },
+      move = {
+        enable = false,
+        -- goto_next_start = {
+        --   [']m'] = '@function.outer',
+        --   [']]'] = '@class.outer',
+        -- },
+        -- goto_next_end = {
+        --   [']M'] = '@function.outer',
+        --   [']['] = '@class.outer',
+        -- },
+        -- goto_previous_start = {
+        --   ['[m'] = '@function.outer',
+        --   ['[['] = '@class.outer',
+        -- },
+        -- goto_previous_end = {
+        --   ['[M'] = '@function.outer',
+        --   ['[]'] = '@class.outer',
+        -- },
       },
       ensure_installed = {
         'python',
@@ -182,11 +176,12 @@ return {
       require('nvim-treesitter.configs').setup({
         matchup = {
           enable = true, -- mandatory, false will disable the whole extension
-          disable = {}, -- optional, list of language that will be disabled
+          disable = {},  -- optional, list of language that will be disabled
           enable_quotes = true,
         },
       })
       vim.g.matchup_delim_stopline = 30000
+      vim.g.matchup_matchparen_deferred = 5
     end,
   },
   {

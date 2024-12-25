@@ -81,6 +81,7 @@ return {
       { '<leader>pP', '<cmd>Telescope find_files<cr>',  desc = 'Find files' },
       { '<leader>fg', '<cmd>Telescope grep_string<cr>', desc = 'Files grep current string' },
       { '<leader>sf', '<cmd>Telescope live_grep<cr>',   desc = 'Files grep' },
+      { '<leader>b',  '<cmd>Telescope buffers<cr>',     desc = 'List [B]uffers' },
 
     },
   },

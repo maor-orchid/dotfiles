@@ -12,44 +12,13 @@ local function setup()
       },
     },
   })
-
-  local surround_print = {
-    lua = 'dump',
-    python = 'print',
-    js = 'console.log',
-    html = 'console.log',
-  }
-
-  surround.buffer_setup({
-    surrounds = {
-      ['p'] = {
-        add = function()
-          local print = surround_print[vim.bo.filetype] or 'print'
-          return { { print .. '(' }, { ')' } }
-        end,
-        find = function()
-          local print = surround_print[vim.bo.filetype] or 'print'
-          return surround.get_selection({ pattern = print .. '%b()' })
-        end,
-        delete = function()
-          local print = surround_print[vim.bo.filetype] or 'print'
-          return surround.get_selections({ char = 'p', pattern = '^(' .. print .. '%()().-(%))()$' })
-        end,
-        change = {
-          target = function()
-            local print = surround_print[vim.bo.filetype] or 'print'
-            return surround.get_selections({ char = 'p', pattern = '^(' .. print .. '%()().-(%))()$' })
-          end,
-        },
-      },
-    },
-  })
 end
 
 return {
   {
     'kylechui/nvim-surround',
     config = setup,
+    event = 'VeryLazy',
     keys = {
       { 'ys', nil, desc = 'surround', mode = { 'n', 'v' } },
       { 'cs', nil, desc = 'surround', mode = { 'n', 'v' } },

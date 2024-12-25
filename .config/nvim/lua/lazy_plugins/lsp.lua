@@ -17,7 +17,7 @@ return {
   -- ls progress
   {
     'j-hui/fidget.nvim',
-    tag = 'legacy',
+    -- tag = 'legacy',
     event = 'LspAttach',
     opts = {
       -- options

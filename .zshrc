@@ -3,7 +3,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 # Clone antidote if necessary.
 [[ -d $HOME/.antidote ]] ||
-  git clone https://github.com/mattmc3/antidote ${HOME}/.antidote
+  git clone --depth=1 https://github.com/mattmc3/antidote ${HOME}/.antidote
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -21,7 +21,7 @@ export SAVEHIST=100000
 export ZSH_TMUX_AUTOSTART=true
 export ZSH_TMUX_AUTOQUIT=false
 export ZSHZ_TILDE=1
-export LS_COLORS="$(vivid generate one-dark)"
+# export LS_COLORS="$(vivid generate one-dark)"
 
 export HOME_CONF="$HOME/.config"
 
@@ -122,7 +122,10 @@ eval "$(jenv init -)"
 ##################
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-unset ZSH_AUTOSUGGEST_USE_ASYNC
+# unset ZSH_AUTOSUGGEST_USE_ASYNC
 
 autoload -Uz compinit && compinit
+if [[ ! ~/.zcompdump.zwc -nt ~/.zcompdump ]]; then
+  zcompile -R -- ~/.zcompdump.zwc ~/.zcompdump
+fi
 

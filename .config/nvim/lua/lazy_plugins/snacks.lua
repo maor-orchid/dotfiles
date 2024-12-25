@@ -47,7 +47,7 @@ return {
         animate = {
           duration = {
             step = 10,
-            total = 200,
+            total = 10,
           },
         },
       },
@@ -64,7 +64,16 @@ return {
       },
       quickfile = { enabled = false },
       rename = { enabled = false },
-      statuscolumn = { enabled = true },
+      statuscolumn = {
+        enabled = true,
+        left = { "mark", "sign" },
+        right = { "fold", "git" },
+        folds = {
+          open = false,
+          git_hl = false,
+        },
+        git = { patterns = { 'GitSigns' } },
+      },
       terminal = { enabled = false },
       toggle = { enabled = false },
       win = { enabled = true },
@@ -77,10 +86,7 @@ return {
     })
   end,
   keys = {
-
-    { "<leader>gg", function() Snacks.lazygit() end,          desc = "Lazygit" },
-    -- { "<leader>bd", function() Snacks.bufdelete() end,        desc = "Delete Buffer" },
-    { "<leader>gf", function() Snacks.lazygit.log_file() end, desc = "Lazygit Current File History" },
-    { "<leader>gl", function() Snacks.lazygit.log() end,      desc = "Lazygit Log (cwd)" },
+    { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
+    { "<leader>bd", function() Snacks.bufdelete() end,        desc = "Delete Buffer" },
   },
 }

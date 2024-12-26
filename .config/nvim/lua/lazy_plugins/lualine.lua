@@ -48,12 +48,12 @@ return {
               "diff",
               colored = true,
               diff_color = {
-                added    = 'LuaLineDiffAdd',    -- Changes',    -- Changes the diff's added color
                 modified = 'LuaLineDiffChange', -- Changes the diff's modified color
-                removed  = 'LuaLineDiffDelete', -- Changes the diff's removed color
+                removed  = "LuaLineDiffDelete", -- Changes the diff's removed color
+                added    = 'LuaLineDiffAdd',    -- Changes the diff's added color
               },
               -- symbols = { added = " ", modified = " ", removed = " " },
-              symbols = { added = '+', modified = '~', removed = '-' },
+              symbols = { added = ' ', modified = ' ', removed = ' ' },
             },
           },
           lualine_x = {
@@ -85,9 +85,9 @@ return {
           lualine_z = { "location" },
         }
       })
-      vim.api.nvim_set_hl(0, "LuaLineDiffDelete", { fg = "#E06C75" })
-      vim.api.nvim_set_hl(0, "LuaLineDiffChange", { fg = "#E5C07B" })
-      vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#98C379" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffDelete", { fg = "#F44904" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffChange", { fg = "#FFCC02" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#5EF3A7" })
     end,
   },
   {

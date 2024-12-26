@@ -16,11 +16,11 @@ local function setup()
     },
     incremental_selection = {
       enable = true,
-      keymaps = {                    -- mappings for incremental selection (visual mappings)
+      keymaps = { -- mappings for incremental selection (visual mappings)
         -- init_selection = 'gnn', -- maps in normal mode to init the node/scope selection
         -- node_incremental = '<SPACE>',  -- increment to the upper named parent
         scope_incremental = '<SPACE>', -- increment to the upper scope (as defined in locals.scm)
-        node_decremental = '<BS>',  -- decrement to the previous node
+        node_decremental = '<BS>', -- decrement to the previous node
       },
     },
     refactor = {
@@ -46,10 +46,10 @@ local function setup()
         enable = true,
         keymaps = {
           -- You can use the capture groups defined in textobjects.scm
-          ['af'] = '@function.outer',
-          ['if'] = '@function.inner',
-          ['ac'] = '@class.outer',
-          ['ic'] = '@class.inner',
+          ['af'] = { query = '@function.outer', desc  = 'Select entire function definition' },
+          ['if'] = { query = '@function.inner', desc  = 'Select inner part of function definition' },
+          ['ac'] = { query = '@class.outer', desc = 'Select entire class definition' },
+          ['ic'] = { query = '@class.inner', desc = 'Select inner part of class region' },
         },
       },
       swap = {
@@ -63,22 +63,6 @@ local function setup()
       },
       move = {
         enable = false,
-        -- goto_next_start = {
-        --   [']m'] = '@function.outer',
-        --   [']]'] = '@class.outer',
-        -- },
-        -- goto_next_end = {
-        --   [']M'] = '@function.outer',
-        --   [']['] = '@class.outer',
-        -- },
-        -- goto_previous_start = {
-        --   ['[m'] = '@function.outer',
-        --   ['[['] = '@class.outer',
-        -- },
-        -- goto_previous_end = {
-        --   ['[M'] = '@function.outer',
-        --   ['[]'] = '@class.outer',
-        -- },
       },
       ensure_installed = {
         'python',

@@ -1,6 +1,8 @@
 vim.loader.enable()
 
-vim.g.mapleader = ','
+
+vim.g.mapleader = " "
+
 
 if vim.fn.has('termguicolors') then
   vim.opt.termguicolors = true

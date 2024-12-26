@@ -1,7 +1,7 @@
 return {
   "folke/snacks.nvim",
   dependencies = {
-    'echasnovski/mini.icons'
+    'nvim-tree/nvim-web-devicons',
   },
   priority = 1000,
   lazy = false,
@@ -29,7 +29,18 @@ return {
           end)
         end,
       },
-      scroll = { enabled = true },
+      scroll = {
+        enable = true,
+        animate = {
+          duration = { step = 15, total = 250 },
+          easing = "linear",
+        },
+        spamming = 10, -- threshold for spamming detection
+        -- what buffers to animate
+        filter = function(buf)
+          return vim.g.snacks_scroll ~= false and vim.b[buf].snacks_scroll ~= false and vim.bo[buf].buftype ~= "terminal"
+        end,
+      },
       indent = {
         enabled = true,
         scope = {
@@ -60,7 +71,8 @@ return {
       notify = { enabled = true },
       notifier = {
         enabled = true,
-        timeout = 3000,
+        render = 'fancy',
+        timeout = 2000,
       },
       quickfile = { enabled = false },
       rename = { enabled = false },
@@ -69,10 +81,11 @@ return {
         left = { "mark", "sign" },
         right = { "fold", "git" },
         folds = {
-          open = false,
-          git_hl = false,
+          open = true,
+          git_hl = true,
         },
         git = { patterns = { 'GitSigns' } },
+        refresh = 20,
       },
       terminal = { enabled = false },
       toggle = { enabled = false },
@@ -86,7 +99,7 @@ return {
     })
   end,
   keys = {
-    { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
-    { "<leader>bd", function() Snacks.bufdelete() end,        desc = "Delete Buffer" },
+    { "<leader>gg", function() Snacks.lazygit() end,   desc = "Lazygit" },
+    { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
   },
 }

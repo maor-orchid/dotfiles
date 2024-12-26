@@ -20,11 +20,8 @@ return {
         end
         return " " .. table.concat(c, "|")
       end
-      vim.api.nvim_set_hl(0, "LuaLineDiffDelete", { fg = "#E06C75" })
-      vim.api.nvim_set_hl(0, "LuaLineDiffChange", { fg = "#E5C07B" })
-      vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#98C379" })
       require('lualine').setup({
-        extensions = { 'trouble' },
+        -- extensions = { 'trouble' },
         options = {
           icons_enabled = true,
           theme = 'tokyonight',
@@ -35,8 +32,6 @@ return {
         },
         sections = {
           lualine_a = {
-            -- { 'mode', separator = { left = '' }, right_padding = 2 },
-
             { "mode", separator = { left = " ", right = "" }, icon = "" },
           },
           lualine_b = {
@@ -67,18 +62,17 @@ return {
               symbols = { error = " ", warn = " ", info = " ", hint = "" },
               updatge_in_insert = true,
             },
-            -- { symbols.get, cond = symbols.has },
+            { clients_lsp },
           },
           lualine_y = {
-            { clients_lsp },
             {
               function()
                 return string.format('refs: %2d', require('local-highlight').match_count())
               end,
-            }
+            },
           },
           lualine_z = {
-            'searchcount',
+            { 'searchcount' },
             { "location", separator = { left = "", right = " " }, icon = "" },
           },
         },
@@ -91,6 +85,9 @@ return {
           lualine_z = { "location" },
         }
       })
+      vim.api.nvim_set_hl(0, "LuaLineDiffDelete", { fg = "#E06C75" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffChange", { fg = "#E5C07B" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#98C379" })
     end,
   },
   {

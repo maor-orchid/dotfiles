@@ -5,8 +5,8 @@ return {
     opts = {
       options = {
         separator_style = "slant",
-        show_close_icon = true,
         show_buffer_close_icons = true,
+        buffer_close_icon = '󰅖',
         truncate_names = false,
         indicator = { style = 'underline' },
         offsets = {

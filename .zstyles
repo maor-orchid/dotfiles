@@ -12,6 +12,7 @@ zstyle ':antidote:bundle' use-friendly-names 'yes'
 # disable sort when completing `git checkout`
 zstyle ':completion:*:git-checkout:*' sort false
 
+
 # set descriptions format to enable group support
 # NOTE: don't use escape sequences here, fzf-tab will ignore them
 zstyle ':completion:*:descriptions' format '[%d]'
@@ -27,3 +28,6 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'weza -1 --color=always $realpath'
 zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle :omz:plugins:ssh-agent agent-forwarding on
 zstyle :omz:plugins:ssh-agent identities id_rsa
+
+zstyle ':completion:*:*:docker:*' option-stacking yes
+zstyle ':completion:*:*:docker-*:*' option-stacking yes

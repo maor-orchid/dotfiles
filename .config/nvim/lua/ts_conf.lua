@@ -1,6 +1,3 @@
-local inc_select = require('nvim-treesitter.incremental_selection')
-vim.keymap.set('n', '<M-k>', inc_select.init_selection, { silent = true, noremap = true, desc = 'Node incremental selection' })
-
 local function format_sql(text)
   for idx, line in ipairs(text) do
     -- dump(text[idx])

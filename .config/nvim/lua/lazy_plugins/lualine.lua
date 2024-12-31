@@ -21,12 +21,12 @@ return {
         return " " .. table.concat(c, "|")
       end
       require('lualine').setup({
-        -- extensions = { 'trouble' },
+        extensions = { 'trouble',  'lazy', 'mason' },
         options = {
           icons_enabled = true,
           theme = 'tokyonight',
           globalstatus = true,
-          component_separators = '',
+          component_separators = '|',
           section_separators = { left = '', right = '' },
 
         },
@@ -34,16 +34,9 @@ return {
           lualine_a = {
             { "mode", separator = { left = " ", right = "" }, icon = "" },
           },
+
           lualine_b = {
-            {
-              "filetype",
-              icon_only = true,
-              padding = { left = 1, right = 0 },
-            },
-            "filename",
-          },
-          lualine_c = {
-            { "branch", icon = "" },
+            { 'branch' },
             {
               "diff",
               colored = true,
@@ -55,13 +48,21 @@ return {
               -- symbols = { added = " ", modified = " ", removed = " " },
               symbols = { added = ' ', modified = ' ', removed = ' ' },
             },
+            { 'diagnostics' }
+          },
+          lualine_c = {
+            {
+              "filetype",
+              icon_only = true,
+              padding = { left = 1, right = 0 },
+              separator = { left = "", right = "" },
+            },
+            {
+              'filename',
+              padding = { left = 0, right = 0 },
+            },
           },
           lualine_x = {
-            {
-              "diagnostics",
-              symbols = { error = " ", warn = " ", info = " ", hint = "" },
-              updatge_in_insert = true,
-            },
             { clients_lsp },
           },
           lualine_y = {
@@ -85,9 +86,9 @@ return {
           lualine_z = { "location" },
         }
       })
-      vim.api.nvim_set_hl(0, "LuaLineDiffDelete", { fg = "#F44904" })
-      vim.api.nvim_set_hl(0, "LuaLineDiffChange", { fg = "#FFCC02" })
-      vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#5EF3A7" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffDelete", { fg = "#F44904", bg = "#3b4261" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffChange", { fg = "#FFCC02", bg = "#3b4261" })
+      vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#5EF3A7", bg = "#3b4261" })
     end,
   },
   {

@@ -9,6 +9,7 @@ return {
         style = 'night',
         transparent = false,
         opts = {
+          cache = true,
           plugins = {
             auto = true,
           }

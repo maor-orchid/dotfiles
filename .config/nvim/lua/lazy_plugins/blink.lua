@@ -25,21 +25,21 @@ return {
       },
       completion = {
         ghost_text = { enabled = true },
-        list = {
-          -- Insert items while navigating the completion list.
-          selection = 'auto_insert',
-          max_items = 10,
-        },
+        -- list = {
+        --   -- Insert items while navigating the completion list.
+        --   selection = 'auto_insert',
+        --   max_items = 10,
+        -- },
         menu = {
           border = 'rounded',
           draw = {
-            treesitter = { 'lsp' },
+            treesitter = { 'lsp', 'supermaven' },
             columns = {
               { 'label',      'kind_icon', gap = 1 },
               { 'source_name' }
             },
             components = {
-              label = { width = { max = 30 } },
+              --       label = { width = { max = 30 } },
               kind_icon = {
                 ellipsis = false,
                 text = function(ctx)
@@ -48,6 +48,13 @@ return {
                     kind_icon = ''
                   end
                   return kind_icon
+                end,
+                highlight = function(ctx)
+                  if ctx.source_name == 'supermaven' then
+                    return 'BlinkCmpKindSupermaven'
+                  end
+                  return (require('blink.cmp.completion.windows.render.tailwind').get_hl(ctx) or
+                    'BlinkCmpKind') .. ctx.kind
                 end,
               },
               source_name = {
@@ -58,9 +65,9 @@ return {
                     source_name = '[SM]'
                   end
                   return source_name
-                end
-              }
-            }
+                end,
+              },
+            },
           },
         },
         documentation = {
@@ -78,10 +85,11 @@ return {
       },
 
       appearance = {
-        use_nvim_cmp_as_default = true,
+        use_nvim_cmp_as_default = false,
+        nerd_font_variant = 'mono',
       },
       sources = {
-        default = { 'lsp', 'path', 'buffer', 'supermaven', 'ripgrep' },
+        default = { 'lsp', 'path', 'buffer', 'supermaven' },
         providers = {
           supermaven = {
             name = 'supermaven',
@@ -89,7 +97,7 @@ return {
             module = "blink.compat.source",
             async = true,
             enabled = true,
-            score_offset = 5
+            score_offset = 7,
           },
           lsp = {
             name = '[LSP]',
@@ -97,7 +105,10 @@ return {
             opts = {},
             enabled = true,
             async = false,
-            fallbacks = { 'buffer' },
+            -- fallbacks = { 'buffer' },
+            -- transform_items = function(_, items)
+            --   print(vim.inspect(items))
+            -- end
           },
           buffer = {
             name = '[Buffer]',
@@ -141,7 +152,7 @@ return {
     "supermaven-inc/supermaven-nvim",
     event = 'VeryLazy',
     opts = {
-      disable_inline_completion = true,
+      disable_inline_completion = false,
     },
   }
 }

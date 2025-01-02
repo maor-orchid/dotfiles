@@ -59,14 +59,14 @@ local function on_attach(client, bufnr)
     local blink_window = require 'blink.cmp.completion.windows.menu'
     local blink = require 'blink.cmp'
 
-    keymap('gs', function()
+    keymap('<leader>k', function()
       -- Close the completion menu first (if open).
       if blink_window.win:is_open() then
         blink.hide()
       end
 
       vim.lsp.buf.signature_help()
-    end, 'Signature help', { 'i', 'n' })
+    end, 'Signature help', { 'o', 'n' })
   end
 
   if client:supports_method(methods.textDocument_documentHighlight) then

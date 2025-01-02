@@ -49,13 +49,6 @@ return {
                   end
                   return kind_icon
                 end,
-                highlight = function(ctx)
-                  if ctx.source_name == 'supermaven' then
-                    return 'BlinkCmpKindSupermaven'
-                  end
-                  return (require('blink.cmp.completion.windows.render.tailwind').get_hl(ctx) or
-                    'BlinkCmpKind') .. ctx.kind
-                end,
               },
               source_name = {
                 ellipsis = false,
@@ -97,7 +90,16 @@ return {
             module = "blink.compat.source",
             async = true,
             enabled = true,
-            score_offset = 7,
+            score_offset = 90,
+            transform_items = function(_, items)
+              local CompletionItemKind = require('blink.cmp.types').CompletionItemKind
+              local kind_idx = #CompletionItemKind + 1
+              CompletionItemKind[kind_idx] = 'Supermaven'
+              for _, item in ipairs(items) do
+                item.kind = kind_idx
+              end
+              return items
+            end,
           },
           lsp = {
             name = '[LSP]',
@@ -105,10 +107,7 @@ return {
             opts = {},
             enabled = true,
             async = false,
-            -- fallbacks = { 'buffer' },
-            -- transform_items = function(_, items)
-            --   print(vim.inspect(items))
-            -- end
+            fallbacks = { 'buffer' },
           },
           buffer = {
             name = '[Buffer]',

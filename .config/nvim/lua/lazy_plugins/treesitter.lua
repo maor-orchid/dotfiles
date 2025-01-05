@@ -169,7 +169,7 @@ return {
     end,
   },
   {
-    'RRethy/nvim-treesitter-endwise',
+    'metiulekm/nvim-treesitter-endwise',
     dependencies = 'nvim-treesitter/nvim-treesitter',
     config = function()
       require('nvim-treesitter.configs').setup({

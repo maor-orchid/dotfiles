@@ -15,13 +15,14 @@ return {
     ---@type blink.cmp.Config
     opts = {
       keymap = {
-        ['<CR>'] = { 'accept', 'fallback' },
-        ['<C-n>'] = { 'select_next', 'show' },
-        ['<Tab>'] = { 'select_next', 'show' },
-        ['<S-Tab>'] = { 'select_prev', 'show' },
-        ['<C-p>'] = { 'select_prev' },
-        ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
-        ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
+        preset = 'super-tab',
+        -- ['<CR>'] = { 'accept', 'fallback' },
+        -- ['<C-n>'] = { 'select_next', 'show' },
+        -- ['<Tab>'] = { 'select_next', 'show' },
+        -- ['<S-Tab>'] = { 'select_prev', 'show' },
+        -- ['<C-p>'] = { 'select_prev' },
+        -- ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
+        -- ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
       },
       completion = {
         ghost_text = { enabled = true },

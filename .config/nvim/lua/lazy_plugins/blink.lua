@@ -11,8 +11,6 @@ return {
     opts_extend = {
       'sources.default',
     },
-    ---@module "blink.cmp"
-    ---@type blink.cmp.Config
     opts = {
       keymap = {
         preset = 'super-tab',
@@ -152,7 +150,7 @@ return {
     "supermaven-inc/supermaven-nvim",
     event = 'VeryLazy',
     opts = {
-      disable_inline_completion = false,
+      disable_inline_completion = true,
     },
   }
 }

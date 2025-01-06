@@ -90,6 +90,8 @@ vim.g.better_whitespace_guicolor = 'red'
 -- Highlight groups
 --------------------------------------------------------------------------------
 --folding highlight
+vim.api.nvim_set_hl(0, "BlinkCmpGhostText", { fg = "#585d75", bg = "none" })
+
 vim.api.nvim_set_hl(0, 'Folded', {standout = true, ctermfg = 'LightBlue', ctermbg = 'DarkGrey' })
 vim.api.nvim_set_hl(0, 'MatchParen', {ctermbg = 'darkblue', bg = '#a0a0a0', italic = true })
 

@@ -7,12 +7,16 @@ return {
   {
 
     "nvim-neo-tree/neo-tree.nvim",
-    branch = "v3.x", dependencies = {
+    branch = "v3.x",
+    dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-tree/nvim-web-devicons",
       "MunifTanjim/nui.nvim",
     },
     config = function()
+      local function on_move(data)
+        require('snacks').rename.on_rename_file(data.source, data.destination)
+      end
       vim.fn.sign_define("DiagnosticSignError",
         { text = " ", texthl = "DiagnosticSignError" })
       vim.fn.sign_define("DiagnosticSignWarn",
@@ -39,6 +43,8 @@ return {
               require("neo-tree.command").execute({ action = "close" })
             end
           },
+          { event = "file_moved",   handler = on_move },
+          { event = "file_renamed", handler = on_move },
         },
         icon = {
           git_status = {

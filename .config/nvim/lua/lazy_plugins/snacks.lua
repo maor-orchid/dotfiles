@@ -75,7 +75,7 @@ return {
         timeout = 2000,
       },
       quickfile = { enabled = false },
-      rename = { enabled = false },
+      rename = { enabled = true },
       statuscolumn = {
         enabled = true,
         left = { "mark", "sign" },

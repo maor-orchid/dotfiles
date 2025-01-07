@@ -86,6 +86,10 @@ local function on_attach(client, bufnr)
     })
   end
 
+  if client:supports_method(methods.textDocument_rename) then
+    keymap('<leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', 'LSP Rename')
+  end
+
   if client:supports_method(methods.textDocument_inlayHint) then
     vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
     vim.keymap.set('n', '<leader>ci', function()

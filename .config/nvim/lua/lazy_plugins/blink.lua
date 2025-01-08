@@ -14,7 +14,7 @@ return {
     opts = {
       keymap = {
         preset = 'super-tab',
-        -- ['<CR>'] = { 'accept', 'fallback' },
+        ['<CR>'] = { 'accept', 'fallback' },
         -- ['<C-n>'] = { 'select_next', 'show' },
         -- ['<Tab>'] = { 'select_next', 'show' },
         -- ['<S-Tab>'] = { 'select_prev', 'show' },

@@ -13,8 +13,27 @@ return {
     },
     opts = {
       keymap = {
+        -- preset = 'super-tab',
         preset = 'super-tab',
-        ['<CR>'] = { 'accept', 'fallback' },
+        cmdline = {
+          ['<cr>'] = {
+            function(cmp)
+              -- Enter should accept and execute (instead of just accept)
+              -- This lets me press enter once to execute a :cmdline command, instead of pressing twice
+              local type = vim.fn.getcmdtype()
+              if type == ':' or type == '@' then
+                return cmp.accept({ callback = function() vim.api.nvim_feedkeys('\n', 'n', true) end })
+              end
+              if type == '/' or type == '?' then
+                return cmp.hide({ callback = function() vim.api.nvim_feedkeys('\n', 'n', true) end })
+              end
+            end, 'fallback'
+          },
+          ['<space>'] = { 'select_and_accept', 'fallback' },
+          ['<Tab>'] = { 'select_next', 'show' },
+          ['<S-Tab>'] = { 'select_prev', 'show' },
+        }
+        -- ['<CR>'] = { 'accept', 'fallback' },
         -- ['<C-n>'] = { 'select_next', 'show' },
         -- ['<Tab>'] = { 'select_next', 'show' },
         -- ['<S-Tab>'] = { 'select_prev', 'show' },
@@ -23,7 +42,10 @@ return {
         -- ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
       },
       completion = {
-        ghost_text = { enabled = true },
+        ghost_text = {
+          enabled = true,
+          show_with_selection = true,
+        },
         -- list = {
         --   -- Insert items while navigating the completion list.
         --   selection = 'auto_insert',
@@ -70,10 +92,10 @@ return {
           range = 'full',
         },
         -- Disable auto brackets
-        accept = { auto_brackets = { enabled = false } }
-      },
-      fuzzy = {
-        use_typo_resistance = true,
+        accept = {
+          create_undo_point = true,
+          auto_brackets = { enabled = false },
+        }
       },
 
       appearance = {

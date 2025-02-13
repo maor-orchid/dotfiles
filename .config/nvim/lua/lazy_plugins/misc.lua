@@ -149,10 +149,10 @@ return {
       })
     end,
   },
-  {
+ {
     'tzachar/highlight-undo.nvim',
-    config = function()
-      require('highlight-undo').setup({})
-    end,
+    opts = {
+        ignored_filetypes = { 'neo-tree', 'fugitive', 'TelescopePrompt', 'mason', 'lazy' },
+    },
   },
 }

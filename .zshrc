@@ -25,8 +25,8 @@ export ZSHZ_TILDE=1
 
 export HOME_CONF="$HOME/.config"
 
-. ${HOME_CONF}/functions.sh
 . ${HOME_CONF}/aliases.sh
+. ${HOME_CONF}/functions.sh
 
 ##################
 #  Key Bindings ##

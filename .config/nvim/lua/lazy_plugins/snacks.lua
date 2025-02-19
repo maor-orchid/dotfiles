@@ -14,6 +14,10 @@ return {
     vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#C678DD" })
     vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
     require('snacks').setup({
+      explorer = {
+        replace_netrw = true,
+        auto_close = true,
+      },
       bigfile = {
         enabled = true,
         notify = true,            -- show notification when big file detected
@@ -62,6 +66,9 @@ return {
           },
         },
       },
+      picker = {
+        enabled = true,
+      },
       animate = { enabled = true },
       bufdelete = { enabled = true },
       debug = { enabled = false },
@@ -99,7 +106,16 @@ return {
     })
   end,
   keys = {
-    { "<leader>gg", function() Snacks.lazygit() end,   desc = "Lazygit" },
-    { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
+    { "<leader>gg", function() Snacks.lazygit() end,                desc = "Lazygit" },
+    { "<leader>bd", function() Snacks.bufdelete() end,              desc = "Delete Buffer" },
+    { "<c-e>",      function() Snacks.picker.explorer() end,        desc = "Toggle File Explorer" },
+    { "<leader>pp", function() Snacks.picker.smart() end,           desc = "Open file" },
+    { "<leader>pP", function() Snacks.picker.files() end,           desc = 'Find files' },
+    { '<leader>fg', function() Snacks.picker.grep_word() end,       desc = 'Files grep current string' },
+    { '<leader>sf', function() Snacks.picker.grep() end,            desc = 'Files grep' },
+    { '<leader>b',  function() Snacks.picker.buffers() end,         desc = 'List [B]uffers' },
+    { "gd",         function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
+    { "gr",         function() Snacks.picker.lsp_references() end,  desc = "References" },
+
   },
 }

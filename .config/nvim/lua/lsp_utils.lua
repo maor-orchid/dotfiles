@@ -25,7 +25,7 @@ local function on_attach(client, bufnr)
   -- -- Set up my code action lightbulb.
   -- require('lightbulb').attach_lightbulb(bufnr, client.id)
 
-  keymap('gr', '<Cmd>Telescope lsp_references<CR>', 'Go to references')
+  -- keymap('gr', '<Cmd>Telescope lsp_references<CR>', 'Go to references')
   -- keymap('grr', '<cmd>FzfLua lsp_references<cr>', 'vim.lsp.buf.references()')
 
 
@@ -47,13 +47,13 @@ local function on_attach(client, bufnr)
   --   vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.ERROR }
   -- end, 'Next error')
 
-  if client:supports_method(methods.textDocument_definition) then
-    keymap('gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', 'Go to definition')
-    -- keymap('gD', '<cmd>FzfLua lsp_definitions<cr>', 'Peek definition')
-    -- keymap('gd', function()
-    --   require('fzf-lua').lsp_definitions { jump_to_single_result = true }
-    -- end, 'Go to definition')
-  end
+  -- if client:supports_method(methods.textDocument_definition) then
+  --   keymap('gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', 'Go to definition')
+  --   -- keymap('gD', '<cmd>FzfLua lsp_definitions<cr>', 'Peek definition')
+  --   -- keymap('gd', function()
+  --   --   require('fzf-lua').lsp_definitions { jump_to_single_result = true }
+  --   -- end, 'Go to definition')
+  -- end
 
   if client:supports_method(methods.textDocument_signatureHelp) then
     local blink_window = require 'blink.cmp.completion.windows.menu'

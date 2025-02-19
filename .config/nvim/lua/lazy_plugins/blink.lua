@@ -13,44 +13,43 @@ return {
     },
     opts = {
       keymap = {
-        -- preset = 'super-tab',
         preset = 'super-tab',
-        cmdline = {
-          ['<cr>'] = {
+      },
+      cmdline = {
+        enabled = true,
+        keymap = {
+          ['<CR>'] = { 'accept', 'fallback' },
+          ['<space>'] = {
             function(cmp)
-              -- Enter should accept and execute (instead of just accept)
-              -- This lets me press enter once to execute a :cmdline command, instead of pressing twice
-              local type = vim.fn.getcmdtype()
-              if type == ':' or type == '@' then
-                return cmp.accept({ callback = function() vim.api.nvim_feedkeys('\n', 'n', true) end })
-              end
-              if type == '/' or type == '?' then
-                return cmp.hide({ callback = function() vim.api.nvim_feedkeys('\n', 'n', true) end })
-              end
+              cmp.accept({
+                callback = function()
+                  vim.api.nvim_feedkeys(' ', 'n', true)
+                end
+              })
             end, 'fallback'
           },
-          ['<space>'] = { 'select_and_accept', 'fallback' },
           ['<Tab>'] = { 'select_next', 'show' },
           ['<S-Tab>'] = { 'select_prev', 'show' },
-        }
-        -- ['<CR>'] = { 'accept', 'fallback' },
-        -- ['<C-n>'] = { 'select_next', 'show' },
-        -- ['<Tab>'] = { 'select_next', 'show' },
-        -- ['<S-Tab>'] = { 'select_prev', 'show' },
-        -- ['<C-p>'] = { 'select_prev' },
-        -- ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
-        -- ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
+        },
+        sources = function()
+          local type = vim.fn.getcmdtype()
+          -- Search forward and backward
+          if type == '/' or type == '?' then return { 'buffer' } end
+          -- Commands
+          if type == ':' or type == '@' then return { 'cmdline' } end
+          return {}
+        end,
       },
       completion = {
         ghost_text = {
           enabled = true,
           show_with_selection = true,
         },
-        -- list = {
-        --   -- Insert items while navigating the completion list.
-        --   selection = 'auto_insert',
-        --   max_items = 10,
-        -- },
+        list = {
+          selection = {
+            preselect = function(ctx) return ctx.mode ~= 'cmdline' end,
+          },
+        },
         menu = {
           border = 'rounded',
           draw = {
@@ -157,14 +156,6 @@ return {
             }
           },
         },
-        cmdline = function()
-          local type = vim.fn.getcmdtype()
-          -- Search forward and backward
-          if type == '/' or type == '?' then return { 'buffer' } end
-          -- Commands
-          if type == ':' or type == '@' then return { 'cmdline' } end
-          return {}
-        end,
       },
     },
   },

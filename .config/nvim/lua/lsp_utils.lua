@@ -120,6 +120,7 @@ end
 
 -- Diagnostic configuration.
 vim.diagnostic.config({
+  virtual_lines = true,
   virtual_text = false,
   float = {
     border = 'rounded',

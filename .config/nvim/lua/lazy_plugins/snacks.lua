@@ -69,6 +69,7 @@ return {
         enabled = true,
         sources = {
           explorer = {
+            matcher = { sort_empty = true, fuzzy = true },
             auto_close = true,
             focus = 'input',
             win = {
@@ -118,13 +119,13 @@ return {
     })
   end,
   keys = {
+    { "<c-n>",      function() Snacks.picker.explorer({ auto_close = true, focus = 'list' }) end, desc = "Toggle File Explorer" },
     { "<leader>gg", function() Snacks.lazygit() end,                                              desc = "Lazygit" },
     { "<leader>bd", function() Snacks.bufdelete() end,                                            desc = "Delete Buffer" },
-    { "<c-n>",      function() Snacks.picker.explorer({ auto_close = true, focus = 'list' }) end, desc = "Toggle File Explorer" },
     { "<leader>pp", function() Snacks.picker.smart() end,                                         desc = "Open file" },
     { "<leader>pP", function() Snacks.picker.files() end,                                         desc = 'Find files' },
-    { '<leader>fg', function() Snacks.picker.grep_word() end,                                     desc = '[F]iles [G]rep current string' },
-    { '<leader>sf', function() Snacks.picker.grep() end,                                          desc = 'Files grep' },
+    { '<leader>*', function() Snacks.picker.grep_word() end,                                     desc = '[F]iles [G]rep current string' },
+    { '<leader>/', function() Snacks.picker.grep() end,                                          desc = 'Files grep' },
     { '<leader>b',  function() Snacks.picker.buffers() end,                                       desc = 'List [B]uffers' },
     { '<leader>n',  function() Snacks.picker.notifications() end,                                 desc = 'Show [N]otifications History' },
     { "gd",         function() Snacks.picker.lsp_definitions() end,                               desc = "Goto Definition" },

@@ -1,0 +1,10 @@
+{
+    "diagnostics.disable": [
+        "missing-fields"
+    ],
+    "diagnostics.globals": [
+        "vim",
+        "source_name",
+        "Snacks"
+    ]
+}

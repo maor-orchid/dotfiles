@@ -124,12 +124,11 @@ return {
     { "<leader>bd", function() Snacks.bufdelete() end,                                            desc = "Delete Buffer" },
     { "<leader>pp", function() Snacks.picker.smart() end,                                         desc = "Open file" },
     { "<leader>pP", function() Snacks.picker.files() end,                                         desc = 'Find files' },
-    { '<leader>*', function() Snacks.picker.grep_word() end,                                     desc = '[F]iles [G]rep current string' },
-    { '<leader>/', function() Snacks.picker.grep() end,                                          desc = 'Files grep' },
+    { '<leader>*',  function() Snacks.picker.grep_word() end,                                     desc = '[F]iles [G]rep current string' },
+    { '<leader>/',  function() Snacks.picker.grep() end,                                          desc = 'Files grep' },
     { '<leader>b',  function() Snacks.picker.buffers() end,                                       desc = 'List [B]uffers' },
     { '<leader>n',  function() Snacks.picker.notifications() end,                                 desc = 'Show [N]otifications History' },
     { "gd",         function() Snacks.picker.lsp_definitions() end,                               desc = "Goto Definition" },
     { "gr",         function() Snacks.picker.lsp_references() end,                                desc = "References" },
-
   },
 }

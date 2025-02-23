@@ -13,4 +13,4 @@ fi
 alias vi='nvim'
 alias fw_dev='kubectl --context orchid-development --namespace rabbitmq port-forward rabbitmq-1 5672:5672 --request-timeout="0"'
 alias fw_stg='kubectl --context orchid-staging-eu --namespace rabbitmq port-forward rabbitmq-1 5672:5672 --request-timeout="0"'
-alias temporal_dev='temporal server start-dev'
+alias temporal_local='temporal server start-dev'

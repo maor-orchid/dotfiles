@@ -69,23 +69,6 @@ local function on_attach(client, bufnr)
     end, 'Signature help', { 'o', 'n' })
   end
 
-  if client:supports_method(methods.textDocument_documentHighlight) then
-    local under_cursor_highlights_group =
-        vim.api.nvim_create_augroup('cursor_highlights', { clear = false })
-    vim.api.nvim_create_autocmd({ 'CursorHold', 'InsertLeave' }, {
-      group = under_cursor_highlights_group,
-      desc = 'Highlight references under the cursor',
-      buffer = bufnr,
-      callback = vim.lsp.buf.document_highlight,
-    })
-    vim.api.nvim_create_autocmd({ 'CursorMoved', 'InsertEnter', 'BufLeave' }, {
-      group = under_cursor_highlights_group,
-      desc = 'Clear highlight references',
-      buffer = bufnr,
-      callback = vim.lsp.buf.clear_references,
-    })
-  end
-
   if client:supports_method(methods.textDocument_rename) then
     keymap('<leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', 'LSP Rename')
   end
@@ -120,7 +103,7 @@ end
 
 -- Diagnostic configuration.
 vim.diagnostic.config({
-  virtual_lines = true,
+  virtual_lines = false,
   virtual_text = false,
   float = {
     border = 'rounded',

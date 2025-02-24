@@ -149,10 +149,28 @@ return {
       })
     end,
   },
- {
+  {
     'tzachar/highlight-undo.nvim',
     opts = {
-        ignored_filetypes = { 'neo-tree', 'fugitive', 'TelescopePrompt', 'mason', 'lazy' },
+      ignored_filetypes = { 'neo-tree', 'fugitive', 'TelescopePrompt', 'mason', 'lazy' },
     },
   },
+  {
+    'tzachar/local-highlight.nvim',
+    branch = 'animated',
+    config = function()
+      require('local-highlight').setup({
+        file_types = { 'python', 'cpp', 'lua', 'rust', 'c', 'cpp' },
+        animate = {
+          enabled = true,
+          easing = "linear",
+          bg = "FFFF00",
+          duration = {
+            step = 10,    -- ms per step
+            total = 300, -- maximum duration
+          },
+        },
+      })
+    end,
+  }
 }

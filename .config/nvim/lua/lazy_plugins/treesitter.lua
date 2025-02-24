@@ -23,21 +23,6 @@ local function setup()
         node_decremental = 'V', -- decrement to the previous node
       },
     },
-    refactor = {
-      highlight_definitions = {
-        enable = true,
-        clear_on_cursor_move = true,
-      },
-      highlight_current_scope = {
-        enable = false,
-      },
-      smart_rename = {
-        enable = false,
-      },
-      navigation = {
-        enable = false,
-      },
-    },
     textobjects = {
       lsp_interop = {
         enable = true,
@@ -108,11 +93,6 @@ return {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
     config = setup,
-  },
-  {
-    'nvim-treesitter/nvim-treesitter-refactor',
-    dependencies = 'nvim-treesitter/nvim-treesitter',
-    event = 'VeryLazy',
   },
   {
     'nvim-treesitter/nvim-treesitter-textobjects',

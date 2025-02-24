@@ -21,7 +21,7 @@ return {
         return " " .. table.concat(c, "|")
       end
       require('lualine').setup({
-        extensions = { 'trouble',  'lazy', 'mason' },
+        extensions = { 'trouble', 'lazy', 'mason' },
         options = {
           icons_enabled = true,
           theme = 'tokyonight',
@@ -91,12 +91,4 @@ return {
       vim.api.nvim_set_hl(0, "LuaLineDiffAdd", { fg = "#5EF3A7", bg = "#3b4261" })
     end,
   },
-  {
-    'tzachar/local-highlight.nvim',
-    config = function()
-      require('local-highlight').setup({
-        file_types = { 'python', 'cpp', 'lua', 'rust', 'c', 'cpp' },
-      })
-    end,
-  }
 }

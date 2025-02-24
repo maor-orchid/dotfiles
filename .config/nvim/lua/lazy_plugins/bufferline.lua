@@ -11,8 +11,8 @@ return {
         indicator = { style = 'underline' },
         offsets = {
           {
-            filetype = "neo-tree",
-            text = "File Explorer",
+            filetype = "snacks_layout_box",
+            text = '󰙅  File Explorer',
             highlight = "Directory",
             separator = true -- use a "true" to enable the default, or set your own character
           }

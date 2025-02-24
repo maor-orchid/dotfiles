@@ -61,7 +61,7 @@ return {
         animate = {
           duration = {
             step = 10,
-            total = 10,
+            total = 100,
           },
         },
       },
@@ -69,7 +69,7 @@ return {
         enabled = true,
         sources = {
           explorer = {
-            matcher = { sort_empty = true, fuzzy = true },
+            matcher = { sort_empty = false, fuzzy = true },
             auto_close = true,
             focus = 'input',
             win = {
@@ -110,7 +110,7 @@ return {
       terminal = { enabled = false },
       toggle = { enabled = false },
       win = { enabled = true },
-      words = { enabled = true },
+      words = { enabled = false },
       styles = {
         notification = {
           wo = { wrap = true } -- Wrap notifications

@@ -61,7 +61,7 @@ return {
         animate = {
           duration = {
             step = 10,
-            total = 100,
+            total = 200,
           },
         },
       },
@@ -110,7 +110,6 @@ return {
       terminal = { enabled = false },
       toggle = { enabled = false },
       win = { enabled = true },
-      words = { enabled = false },
       styles = {
         notification = {
           wo = { wrap = true } -- Wrap notifications

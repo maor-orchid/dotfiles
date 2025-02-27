@@ -1,13 +1,12 @@
 return {
-  "rachartier/tiny-code-action.nvim",
-  dependencies = {
-    { "nvim-lua/plenary.nvim" },
-    { "nvim-telescope/telescope.nvim" },
-  },
-  event = "LspAttach",
-  config = true,
-  keys = {
-    { "<leader>ca", '<cmd>lua require("tiny-code-action").code_action()<cr>', desc = 'show code actions' },
-  }
-
+  'aznhe21/actions-preview.nvim',
+  config = function()
+    require('actions-preview').setup({
+      backend = { 'snacks' },
+      snacks = {
+        layout = { preset = 'vertical' },
+      },
+    })
+    vim.keymap.set({ "v", "n" }, "<leader>ca", require("actions-preview").code_actions)
+  end,
 }

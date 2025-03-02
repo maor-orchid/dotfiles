@@ -18,18 +18,15 @@ return {
       cmdline = {
         enabled = true,
         keymap = {
-          ['<CR>'] = { 'accept', 'fallback' },
-          ['<space>'] = {
-            function(cmp)
-              cmp.accept({
-                callback = function()
-                  vim.api.nvim_feedkeys(' ', 'n', true)
-                end
-              })
-            end, 'fallback'
+          preset = 'enter',
+        },
+        completion = {
+          ghost_text = {
+            enabled = true,
           },
-          ['<Tab>'] = { 'select_next', 'show' },
-          ['<S-Tab>'] = { 'select_prev', 'show' },
+          menu = {
+            auto_show = true,
+          },
         },
         sources = function()
           local type = vim.fn.getcmdtype()

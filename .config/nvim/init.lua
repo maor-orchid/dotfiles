@@ -21,8 +21,31 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.runtimepath:prepend(lazypath)
 
+
+local plugins = 'lazy_plugins'
+
 require('config.vim_opts')
 require('config.keymaps')
 require('config.autocmds')
-require('plugins')
 require('lsp')
+
+-- Configure plugins.
+require('lazy').setup(plugins, {
+  ui = { border = 'rounded' },
+  dev = { path = vim.g.projects_dir },
+  -- None of my plugins use luarocks so disable this.
+  performance = {
+    rtp = {
+      -- Stuff I don't use.
+      disabled_plugins = {
+        'gzip',
+        'netrwPlugin',
+        'rplugin',
+        'tarPlugin',
+        'tohtml',
+        'tutor',
+        'zipPlugin',
+      },
+    },
+  },
+})

@@ -20,7 +20,7 @@ export HISTSIZE=100000
 export SAVEHIST=100000
 export ZSH_TMUX_AUTOSTART=true
 export ZSH_TMUX_AUTOQUIT=false
-export ZSHZ_TILDE=1
+export _ZO_ECHO=1
 # export LS_COLORS="$(vivid generate one-dark)"
 
 export HOME_CONF="$HOME/.config"
@@ -115,6 +115,7 @@ export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
 eval "$(jenv init -)"
+eval "$(zoxide init --cmd cd zsh)"
 
 
 ##################

@@ -89,6 +89,7 @@ return {
       gitbrowse = { enabled = false },
       lazygit = { enabled = true },
       notify = { enabled = true },
+      image = { enabled = true },
       notifier = {
         enabled = true,
         render = 'fancy',

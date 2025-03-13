@@ -6,6 +6,7 @@ return {
     dependencies = {
       'onsails/lspkind.nvim',
       "saghen/blink.compat",
+      'Kaiser-Yang/blink-cmp-avante',
     },
     event = 'InsertEnter',
     opts_extend = {
@@ -99,8 +100,12 @@ return {
         nerd_font_variant = 'mono',
       },
       sources = {
-        default = { 'lsp', 'path', 'buffer', 'supermaven' },
+        default = { 'avante', 'lsp', 'path', 'buffer', 'supermaven' },
         providers = {
+          avante = {
+            module = "blink-cmp-avante",
+            name = 'Avante',
+          },
           supermaven = {
             name = 'supermaven',
             -- kind = '',

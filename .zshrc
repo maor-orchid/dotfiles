@@ -26,6 +26,7 @@ export HOME_CONF="$HOME/.config"
 
 . ${HOME_CONF}/aliases.sh
 . ${HOME_CONF}/functions.sh
+. ${HOME_CONF}/.secrets
 
 ##################
 #  Key Bindings ##

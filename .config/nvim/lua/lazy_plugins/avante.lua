@@ -6,8 +6,9 @@ return {
     provider = "azure",
     azure = {
       endpoint = "https://orchid-azure-openai-dev.openai.azure.com",
-      api_version = "2024-08-01-preview",
+      api_version = "2024-12-01-preview",
       deployment = "gpt-4o-2024-05-13",
+      max_tokens = 16384,
     },
     file_selector = {
       provider = 'snacks',

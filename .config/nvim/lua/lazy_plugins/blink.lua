@@ -18,15 +18,17 @@ return {
       },
       cmdline = {
         enabled = true,
-        keymap = {
-          preset = 'enter',
-        },
         completion = {
           ghost_text = {
             enabled = true,
           },
           menu = {
             auto_show = true,
+          },
+          list = {
+            selection = {
+              preselect = false
+            },
           },
         },
         sources = function()
@@ -42,11 +44,6 @@ return {
         ghost_text = {
           enabled = true,
           show_with_selection = true,
-        },
-        list = {
-          selection = {
-            preselect = function(ctx) return ctx.mode ~= 'cmdline' end,
-          },
         },
         menu = {
           border = 'rounded',

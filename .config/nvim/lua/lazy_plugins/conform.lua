@@ -28,6 +28,7 @@ return {
       sql = { 'sqlfmt' },
       lua = { "stylua" },
       toml = { "taplo" },
+      sh = { "beautysh" },
     },
 
   },

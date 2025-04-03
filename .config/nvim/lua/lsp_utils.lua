@@ -8,6 +8,10 @@ local diagnostic_icons = {
 }
 
 local M = {}
+M.status = {
+  clients = {},
+  current_status = nil,
+}
 
 --- Sets up LSP keymaps and autocommands for the given buffer.
 ---@param client vim.lsp.Client
@@ -68,6 +72,23 @@ local function on_attach(client, bufnr)
       vim.lsp.buf.signature_help()
     end, 'Signature help', { 'o', 'n' })
   end
+
+  -- if client:supports_method(methods.textDocument_documentHighlight) then
+  --   local under_cursor_highlights_group =
+  --       vim.api.nvim_create_augroup('cursor_highlights', { clear = false })
+  --   vim.api.nvim_create_autocmd({ 'CursorHold', 'InsertLeave' }, {
+  --     group = under_cursor_highlights_group,
+  --     desc = 'Highlight references under the cursor',
+  --     buffer = bufnr,
+  --     callback = vim.lsp.buf.document_highlight,
+  --   })
+  --   vim.api.nvim_create_autocmd({ 'CursorMoved', 'InsertEnter', 'BufLeave' }, {
+  --     group = under_cursor_highlights_group,
+  --     desc = 'Clear highlight references',
+  --     buffer = bufnr,
+  --     callback = vim.lsp.buf.clear_references,
+  --   })
+  -- end
 
   if client:supports_method(methods.textDocument_rename) then
     keymap('<leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', 'LSP Rename')
@@ -135,25 +156,37 @@ vim.diagnostic.handlers.virtual_text = {
   hide = hide_handler,
 }
 
-local hover = vim.lsp.buf.hover
----@diagnostic disable-next-line: duplicate-set-field
-vim.lsp.buf.hover = function()
-  return hover {
+local function get_float_opts()
+  return {
     border = 'rounded',
     max_height = math.floor(vim.o.lines * 0.5),
     max_width = math.floor(vim.o.columns * 0.4),
   }
 end
 
+-- Override hover with custom styling
+local hover = vim.lsp.buf.hover
+---@diagnostic disable-next-line: duplicate-set-field
+vim.lsp.buf.hover = function()
+  local opts = get_float_opts()
+  return hover(opts)
+end
+
+-- Override signature help with custom styling and debouncing
 local signature_help = vim.lsp.buf.signature_help
+local signature_timer = nil
 ---@diagnostic disable-next-line: duplicate-set-field
 vim.lsp.buf.signature_help = function()
-  return signature_help {
-    border = 'rounded',
-    focusable = false,
-    max_height = math.floor(vim.o.lines * 0.5),
-    max_width = math.floor(vim.o.columns * 0.4),
-  }
+  -- Debounce signature help calls
+  if signature_timer then
+    signature_timer:stop()
+  end
+
+  signature_timer = vim.defer_fn(function()
+    local opts = vim.tbl_extend("force", get_float_opts(), { focusable = false })
+    pcall(signature_help, opts)
+    signature_timer = nil
+  end, 50) -- 50ms debounce
 end
 
 --- HACK: Override `vim.lsp.util.stylize_markdown` to use Treesitter.
@@ -186,31 +219,67 @@ vim.lsp.handlers[methods.client_registerCapability] = function(err, res, ctx)
   return register_capability(err, res, ctx)
 end
 
-vim.api.nvim_create_autocmd('LspAttach', {
-  desc = 'Configure LSP keymaps',
+vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
-
-    -- I don't think this can happen but it's a wild world out there.
-    if not client then
-      return
+    if client then
+      M.status.clients[client.id] = {
+        name = client.name,
+        attached_buffers = client.attached_buffers,
+      }
     end
-
-    on_attach(client, args.buf)
   end,
 })
 
---- Configures the given server with its settings and applying the regular
---- client capabilities (+ the completion ones from blink.cmp).
----@param server string
----@param settings? table
+vim.api.nvim_create_autocmd("LspDetach", {
+  callback = function(args)
+    M.status.clients[args.data.client_id] = nil
+  end,
+})
+
 function M.configure_server(server, settings)
   local capabilities = vim.lsp.protocol.make_client_capabilities()
   capabilities = require('blink.cmp').get_lsp_capabilities(capabilities)
 
-  require('lspconfig')[server].setup(
-    vim.tbl_deep_extend('error', { capabilities = capabilities, silent = true }, settings or {})
-  )
+  -- Add folding capabilities for ufo if available
+  capabilities.textDocument.foldingRange = {
+    dynamicRegistration = false,
+    lineFoldingOnly = true
+  }
+
+  -- Setup the server with error handling
+  local success, err = pcall(function()
+    require('lspconfig')[server].setup(
+      vim.tbl_deep_extend('force', {
+        capabilities = capabilities,
+        silent = true,
+        flags = {
+          debounce_text_changes = 150,
+        },
+      }, settings or {})
+    )
+  end)
+
+  if not success then
+    vim.notify(string.format("Failed to configure LSP server %s: %s", server, err), vim.log.levels.ERROR)
+  end
+end
+
+function M.get_lsp_status()
+  local buf = vim.api.nvim_get_current_buf()
+  local active_clients = {}
+
+  for _, client in pairs(M.status.clients) do
+    if client.attached_buffers and client.attached_buffers[buf] then
+      table.insert(active_clients, client.name)
+    end
+  end
+
+  if #active_clients > 0 then
+    return table.concat(active_clients, ", ")
+  else
+    return nil
+  end
 end
 
 return M

@@ -66,10 +66,10 @@ return {
         },
       },
       picker = {
-        enabled = true,
+        ui_select = true,
         sources = {
           explorer = {
-            matcher = { sort_empty = false, fuzzy = true },
+            matcher = { sort_empty = false, fuzzy = true, filename_bonus = true },
             auto_close = true,
             focus = 'input',
             win = {
@@ -97,17 +97,7 @@ return {
       },
       quickfile = { enabled = false },
       rename = { enabled = true },
-      statuscolumn = {
-        enabled = true,
-        left = { "mark", "sign" },
-        right = { "fold", "git" },
-        folds = {
-          open = true,
-          git_hl = true,
-        },
-        git = { patterns = { 'GitSigns' } },
-        refresh = 20,
-      },
+      statuscolumn = { enabled = false },
       terminal = { enabled = false },
       toggle = { enabled = false },
       win = { enabled = true },

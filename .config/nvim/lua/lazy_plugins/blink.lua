@@ -7,6 +7,7 @@ return {
       'onsails/lspkind.nvim',
       "saghen/blink.compat",
       'Kaiser-Yang/blink-cmp-avante',
+      "giuxtaposition/blink-cmp-copilot",
     },
     event = 'InsertEnter',
     opts_extend = {
@@ -55,16 +56,16 @@ return {
             },
             components = {
               --       label = { width = { max = 30 } },
-              kind_icon = {
-                ellipsis = false,
-                text = function(ctx)
-                  local kind_icon = require('lspkind').symbolic(ctx.kind, { mode = 'symbol' })
-                  if ctx.source_name == 'supermaven' then
-                    kind_icon = ''
-                  end
-                  return kind_icon
-                end,
-              },
+              -- kind_icon = {
+              --   ellipsis = false,
+              --   text = function(ctx)
+              --     local kind_icon = require('lspkind').symbolic(ctx.kind, { mode = 'symbol' })
+              --     if ctx.source_name == 'co' then
+              --       kind_icon = ''
+              --     end
+              --     return kind_icon
+              --   end,
+              -- },
               source_name = {
                 ellipsis = false,
                 text = function(ctx)
@@ -95,25 +96,74 @@ return {
       appearance = {
         use_nvim_cmp_as_default = false,
         nerd_font_variant = 'mono',
+        -- Blink does not expose its default kind icons so you must copy them all (or set your custom ones) and add Copilot
+        kind_icons = {
+          Copilot = "",
+          Text = '󰉿',
+          Method = '󰊕',
+          Function = '󰊕',
+          Constructor = '󰒓',
+
+          Field = '󰜢',
+          Variable = '󰆦',
+          Property = '󰖷',
+
+          Class = '󱡠',
+          Interface = '󱡠',
+          Struct = '󱡠',
+          Module = '󰅩',
+
+          Unit = '󰪚',
+          Value = '󰦨',
+          Enum = '󰦨',
+          EnumMember = '󰦨',
+
+          Keyword = '󰻾',
+          Constant = '󰏿',
+
+          Snippet = '󱄽',
+          Color = '󰏘',
+          File = '󰈔',
+          Reference = '󰬲',
+          Folder = '󰉋',
+          Event = '󱐋',
+          Operator = '󰪚',
+          TypeParameter = '󰬛',
+        },
       },
       sources = {
-        default = { 'avante', 'lsp', 'path', 'buffer', 'supermaven' },
+        default = { 'avante', 'lsp', 'path', 'buffer', 'copilot' },
         providers = {
           avante = {
             module = "blink-cmp-avante",
             name = 'Avante',
           },
-          supermaven = {
-            name = 'supermaven',
-            -- kind = '',
-            module = "blink.compat.source",
+          -- supermaven = {
+          --   name = 'supermaven',
+          --   -- kind = '',
+          --   module = "blink.compat.source",
+          --   async = true,
+          --   enabled = true,
+          --   score_offset = 90,
+          --   transform_items = function(_, items)
+          --     local CompletionItemKind = require('blink.cmp.types').CompletionItemKind
+          --     local kind_idx = #CompletionItemKind + 1
+          --     CompletionItemKind[kind_idx] = 'Supermaven'
+          --     for _, item in ipairs(items) do
+          --       item.kind = kind_idx
+          --     end
+          --     return items
+          --   end,
+          -- },
+          copilot = {
+            name = "Copilot",
+            module = "blink-cmp-copilot",
+            score_offset = 100,
             async = true,
-            enabled = true,
-            score_offset = 90,
             transform_items = function(_, items)
-              local CompletionItemKind = require('blink.cmp.types').CompletionItemKind
+              local CompletionItemKind = require("blink.cmp.types").CompletionItemKind
               local kind_idx = #CompletionItemKind + 1
-              CompletionItemKind[kind_idx] = 'Supermaven'
+              CompletionItemKind[kind_idx] = "Copilot"
               for _, item in ipairs(items) do
                 item.kind = kind_idx
               end
@@ -158,11 +208,11 @@ return {
       },
     },
   },
-  {
-    "supermaven-inc/supermaven-nvim",
-    event = 'VeryLazy',
-    opts = {
-      disable_inline_completion = true,
-    },
-  }
+  -- {
+  --   "supermaven-inc/supermaven-nvim",
+  --   event = 'VeryLazy',
+  --   opts = {
+  --     disable_inline_completion = true,
+  --   },
+  -- }
 }

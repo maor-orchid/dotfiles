@@ -85,6 +85,7 @@ return {
       animate = { enabled = true },
       bufdelete = { enabled = true },
       debug = { enabled = false },
+      input = { enabled = true },
       git = { enabled = false },
       gitbrowse = { enabled = false },
       lazygit = { enabled = true },

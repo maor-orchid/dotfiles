@@ -7,7 +7,7 @@ return {
       'onsails/lspkind.nvim',
       "saghen/blink.compat",
       'Kaiser-Yang/blink-cmp-avante',
-      "giuxtaposition/blink-cmp-copilot",
+      "fang2hou/blink-copilot",
     },
     event = 'InsertEnter',
     opts_extend = {
@@ -49,13 +49,38 @@ return {
         menu = {
           border = 'rounded',
           draw = {
-            treesitter = { 'lsp', 'supermaven' },
+            treesitter = { 'lsp', 'copilot' },
             columns = {
               { 'label',      'kind_icon', gap = 1 },
               { 'source_name' }
             },
             components = {
-              --       label = { width = { max = 30 } },
+              -- ellipsis = false,
+              -- label = { width = { max = 30 } },
+              kind_icon = {
+                ellipsis = false,
+                text = function(ctx)
+                  local lspkind = require("lspkind")
+                  lspkind.init({
+                    symbol_map = {
+                      Copilot = "",
+                    }
+                  })
+                  local icon = ctx.kind_icon
+                  if vim.tbl_contains({ "Path" }, ctx.source_name) then
+                    local dev_icon, _ = require("nvim-web-devicons").get_icon(ctx.label)
+                    if dev_icon then
+                      icon = dev_icon
+                    end
+                  else
+                    icon = require("lspkind").symbolic(ctx.kind, {
+                      mode = "symbol",
+                    })
+                  end
+
+                  return icon .. ctx.icon_gap
+                end,
+              }
               -- kind_icon = {
               --   ellipsis = false,
               --   text = function(ctx)
@@ -66,16 +91,16 @@ return {
               --     return kind_icon
               --   end,
               -- },
-              source_name = {
-                ellipsis = false,
-                text = function(ctx)
-                  local source_name = ctx.source_name
-                  if ctx.source_name == 'supermaven' then
-                    source_name = '[SM]'
-                  end
-                  return source_name
-                end,
-              },
+              -- source_name = {
+              --   ellipsis = false,
+              --   text = function(ctx)
+              --     local source_name = ctx.source_name
+              --     if ctx.source_name == 'supermaven' then
+              --       source_name = '[SM]'
+              --     end
+              --     return source_name
+              --   end,
+              -- },
             },
           },
         },
@@ -156,9 +181,9 @@ return {
           --   end,
           -- },
           copilot = {
-            name = "Copilot",
-            module = "blink-cmp-copilot",
-            score_offset = 100,
+            name = "[AI]",
+            module = "blink-copilot",
+            score_offset = 90,
             async = true,
             transform_items = function(_, items)
               local CompletionItemKind = require("blink.cmp.types").CompletionItemKind

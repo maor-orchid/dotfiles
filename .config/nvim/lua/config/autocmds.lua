@@ -5,7 +5,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = misc,
   pattern = '*',
   callback = function()
-    vim.highlight.on_yank({ higroup = 'IncSearch', timeout = 350, on_visual = true })
+    vim.hl.on_yank({ higroup = 'IncSearch', timeout = 350, on_visual = true })
   end,
 })
 
@@ -14,29 +14,41 @@ vim.api.nvim_create_autocmd('FileType', {
   group = misc,
   pattern = { 'html.javascript', 'html', 'js', 'javascript' },
   callback = function()
-    if vim.o.filetype:match('.jinja$') then
+    -- Skip if already marked as jinja
+    if vim.bo.filetype:match('%.jinja$') then
       return
     end
-    local regex = vim.regex([=[{%.*%}\|{{.*}}]=])
-    for _, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, 100, false)) do
-      if regex:match_str(line) then
-        vim.o.filetype = vim.o.filetype .. '.jinja'
-        return
+
+    -- Compile regex once
+    local jinja_patterns = {
+      vim.regex([=[{%.*%}]=]), -- {% ... %}
+      vim.regex([=[{{.*}}]=]), -- {{ ... }}
+      vim.regex([=[{#.*#}]=])  -- {# ... #} (comments)
+    }
+
+    -- Check first 100 lines for jinja syntax
+    local lines = vim.api.nvim_buf_get_lines(0, 0, 100, false)
+    for _, line in ipairs(lines) do
+      for _, pattern in ipairs(jinja_patterns) do
+        if pattern:match_str(line) then
+          vim.bo.filetype = vim.bo.filetype .. '.jinja'
+          return
+        end
       end
     end
   end,
 })
 
-local ftypes = vim.api.nvim_create_augroup('ftypes', { clear = true })
+local ftypes = vim.api.nvim_create_augroup('FileTypes', { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
   group = ftypes,
   pattern = { 'yaml', 'lua' },
   callback = function()
-    vim.api.nvim_set_option_value('ts', 2, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('sts', 2, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('sw', 2, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('expandtab', true, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('number', true, { scope = 'local', win = 0 })
+    vim.bo.tabstop = 2
+    vim.bo.shiftwidth = 2
+    vim.bo.softtabstop = 2
+    vim.bo.expandtab = true
+    vim.wo.number = true
   end,
 })
 
@@ -44,21 +56,18 @@ vim.api.nvim_create_autocmd('FileType', {
   group = ftypes,
   pattern = 'python',
   callback = function()
-    vim.api.nvim_set_option_value('ts', 4, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('sts', 4, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('sw', 4, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('expandtab', true, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('textwidth', 120, { scope = 'local', buf = 0 })
-    vim.api.nvim_set_option_value('number', true, { scope = 'local', win = 0 })
+    vim.bo.tabstop = 4
+    vim.bo.shiftwidth = 4
+    vim.bo.softtabstop = 4
+    vim.bo.expandtab = true
+    vim.bo.textwidth = 120
+    vim.wo.number = true
     vim.api.nvim_set_hl(0, '@sql', { bg = '#282828' })
   end,
 })
 
-
-local filetypes = vim.api.nvim_create_augroup('FileTypes', { clear = true })
-
 vim.api.nvim_create_autocmd('FileType', {
-  group = filetypes,
+  group = ftypes,
   pattern = { 'html.javascript', 'html', 'js', 'javascript', 'json' },
   callback = function(args)
     if args.match == 'html' or args.match == 'html.javascript' then
@@ -76,7 +85,7 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 vim.api.nvim_create_autocmd('BufRead', {
-  group = filetypes,
+  group = ftypes,
   pattern = { '*.jupyter' },
   callback = function()
     vim.bo.filetype = 'python'
@@ -91,25 +100,26 @@ vim.api.nvim_create_user_command('TSReload', function()
   ]])
 end, {})
 
-vim.cmd([[
-augroup replacegJ
-	fun! JoinSpaceless()
-		if getline('.')[-1:-1] == '(' || getline('.')[-1:-1] == '[' || getline('.')[-1:-1] == '{'
-			execute 'normal! gJ'
-			" Character under cursor is whitespace?
-			if matchstr(getline('.'), '\%' . col('.') . 'c.') =~ '\s'
-				" Then remove it!
-				execute 'normal dw'
-			endif
-		else
-			execute 'normal! J'
-		endif
-	endfun
+local function join_spaceless()
+  local line = vim.fn.getline('.')
+  local last_char = line:sub(-1)
 
-	" Map it to a key
-	nnoremap J :call JoinSpaceless()<CR>
-augroup end
-]])
+  if last_char == '(' or last_char == '[' or last_char == '{' then
+    vim.cmd('normal! gJ')
+
+    -- Check if character under cursor is whitespace
+    local col = vim.fn.col('.')
+    local char_under_cursor = vim.fn.matchstr(vim.fn.getline('.'), '\\%' .. col .. 'c.')
+
+    if char_under_cursor:match('%s') then
+      vim.cmd('normal! dw')
+    end
+  else
+    vim.cmd('normal! J')
+  end
+end
+
+vim.keymap.set('n', 'J', join_spaceless, { noremap = true, silent = true })
 
 
 local ignore_decl_per_source = {
@@ -130,27 +140,38 @@ local function add_ignore_type(options)
   if not comment_str then
     return
   end
-  for linenr = (options.line1 - 1 or vim.fn.line('.') - 1), (options.line2 - 1 or vim.fn.line('.') - 1) do
+
+  local start_line = options.line1 - 1 or vim.fn.line('.') - 1
+  local end_line = options.line2 - 1 or vim.fn.line('.') - 1
+
+  for linenr = start_line, end_line do
     local diag = vim.diagnostic.get(0, { lnum = linenr })
-    if #diag > 0 and ignore_decl_per_source[diag[1].source] == nil then
-      dump('cannot find ignore type: ', diag[1].source)
+    if #diag == 0 then
+      -- No diagnostics on this line, skip
+      goto continue
     end
-    (function()
-      for source, ignore_decl in pairs(ignore_decl_per_source) do
-        local line = vim.api.nvim_buf_get_lines(0, linenr, linenr + 1, true)[1]
-        local ignore_decl_expr = '^(.*)%s*' .. comment_str .. '%s*' .. ignore_decl
-        local match = line:match(ignore_decl_expr)
-        ignore_decl = '  ' .. comment_str .. ignore_decl
-        -- if string.sub(line, -#ignore_decl, -1) == ignore_decl then
-        if match then
-          vim.api.nvim_buf_set_text(0, linenr, 0, linenr, #line, { match })
-          return
-        elseif #diag > 0 and diag[1].source == source then
-          vim.api.nvim_buf_set_text(0, linenr, #line, linenr, #line, { ignore_decl })
-          return
-        end
-      end
-    end)()
+
+    local source = diag[1].source
+    if not ignore_decl_per_source[source] then
+      vim.notify('Cannot find ignore type for: ' .. (source or "unknown"), vim.log.levels.WARN)
+      goto continue
+    end
+
+    local line = vim.api.nvim_buf_get_lines(0, linenr, linenr + 1, true)[1]
+    local ignore_decl = ignore_decl_per_source[source]
+    local ignore_decl_expr = '^(.*)%s*' .. comment_str .. '%s*' .. ignore_decl
+    local match = line:match(ignore_decl_expr)
+
+    if match then
+      -- Remove existing ignore comment
+      vim.api.nvim_buf_set_text(0, linenr, 0, linenr, #line, { match })
+    else
+      -- Add ignore comment
+      local formatted_ignore = '  ' .. comment_str .. ignore_decl
+      vim.api.nvim_buf_set_text(0, linenr, #line, linenr, #line, { formatted_ignore })
+    end
+
+    ::continue::
   end
 end
 
@@ -158,16 +179,21 @@ vim.api.nvim_create_user_command('AddIgnoreType', add_ignore_type, { range = tru
 
 vim.keymap.set({ 'n', 'v' }, '<TAB>', '<cmd>AddIgnoreType<cr>', { silent = true })
 
----@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>
 local progress = vim.defaulttable()
+local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+local notify_timers = {}
+
 vim.api.nvim_create_autocmd("LspProgress", {
   ---@param ev {data: {client_id: integer, params: lsp.ProgressParams}}
   callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    local value = ev.data.params.value --[[@as {percentage?: number, title?: string, message?: string, kind: "begin" | "report" | "end"}]]
+    local value = ev.data.params
+        .value --[[@as {percentage?: number, title?: string, message?: string, kind: "begin" | "report" | "end"}]]
+
     if not client or type(value) ~= "table" then
       return
     end
+
     local p = progress[client.id]
 
     for i = 1, #p + 1 do
@@ -190,14 +216,25 @@ vim.api.nvim_create_autocmd("LspProgress", {
       return table.insert(msg, v.msg) or not v.done
     end, p)
 
-    local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
-    vim.notify(table.concat(msg, "\n"), "info", {
-      id = "lsp_progress",
-      title = client.name,
-      opts = function(notif)
-        notif.icon = #progress[client.id] == 0 and " "
-          or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
-      end,
-    })
+    -- Debounce notifications to reduce UI updates
+    if notify_timers[client.id] then
+      vim.loop.timer_stop(notify_timers[client.id])
+    end
+
+    notify_timers[client.id] = vim.defer_fn(function()
+      vim.notify(table.concat(msg, "\n"), "info", {
+        id = "lsp_progress_" .. client.id,
+        title = client.name,
+        opts = function(notif)
+          notif.icon = #progress[client.id] == 0 and " "
+              or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
+        end,
+      })
+
+      -- Clean up completed progress
+      if #progress[client.id] == 0 then
+        notify_timers[client.id] = nil
+      end
+    end, 100)
   end,
 })

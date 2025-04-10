@@ -21,7 +21,7 @@ return {
     copilot = {
       model = "claude-3.7-sonnet",
       temperature = 0,
-      max_tokens = 8192,
+      max_tokens = 128000,
       disable_tools = true,
     },
   },

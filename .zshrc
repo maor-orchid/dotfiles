@@ -13,6 +13,7 @@ fi
 ##################
 #    EXPORTS    ##
 ##################
+export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"
 export HISTFILE=~/.zsh_history
@@ -20,6 +21,7 @@ export HISTSIZE=100000
 export SAVEHIST=100000
 export ZSH_TMUX_AUTOSTART=true
 export ZSH_TMUX_AUTOQUIT=false
+export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extensions"
 # export LS_COLORS="$(vivid generate one-dark)"
 
 export HOME_CONF="$HOME/.config"
@@ -31,29 +33,45 @@ export HOME_CONF="$HOME/.config"
 ##################
 #  Key Bindings ##
 ##################
+# History substring search keys
 bindkey "$terminfo[kcuu1]" history-substring-search-up
 bindkey "$terminfo[kcud1]" history-substring-search-down
 bindkey "^[[A" history-substring-search-up
 bindkey "^[[B" history-substring-search-down
+
+# Word navigation
 bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
+
+# Line navigation
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
 
-
-##################
-#  Zsh options  ##
-##################
-setopt complete_in_word
-setopt magic_equal_subst
-zmodload zsh/terminfo
-
-#make zsh not expand wildcards in ssh, scp, rsync commands:
+# URL magic handling
 autoload -U url-quote-magic
 zle -N self-insert url-quote-magic
 expand_wildcard_commands=(scp ssh rsync)
 zstyle -e :urlglobber url-other-schema \
 '[[ (($expand_wildcard_commands[(I)$words[1]])) ]] && reply=("*") || reply=(http https ftp rsync)'
+
+
+##################
+#  Zsh options  ##
+##################
+setopt complete_in_word        # Complete in word instead of at end
+setopt magic_equal_subst       # Perform filename expansion for arguments of the form 'var=val'
+setopt hist_ignore_all_dups    # Remove older duplicate entries from history
+setopt hist_reduce_blanks      # Remove superfluous blanks from history items
+setopt inc_append_history      # Save history entries as soon as they are entered
+setopt share_history           # Share history between different instances of the shell
+setopt auto_cd                 # cd by typing directory name if it's not a command
+setopt correct_all             # Autocorrect commands
+setopt auto_list               # Automatically list choices on ambiguous completion
+setopt auto_menu               # Automatically use menu completion
+setopt complete_aliases        # Complete aliases
+
+# Load zsh modules
+zmodload zsh/terminfo
 
 ##################
 #   Functions   ##
@@ -68,15 +86,20 @@ zstyle -e :urlglobber url-other-schema \
 ##################
 [[ -e $HOME/.zstyles ]] && source $HOME/.zstyles
 
-# Create an amazing Zsh config using antidote plugins.
+##################
+#    PLUGINS    ##
+##################
+# Load plugins with antidote
 source $HOME/.antidote/antidote.zsh
 antidote load
 
-# autoload -Uz compinit && compinit
 ##################
 #      FZF      ##
 ##################
+# Load FZF integration if available
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+# FZF options
 export FZF_DEFAULT_OPTS='--tiebreak=end'
 export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --highlight-line \
@@ -98,6 +121,8 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --color=separator:#ff9e64 \
   --color=spinner:#ff007c \
 "
+
+# Set FZF command based on available tools
 if type fd &> /dev/null; then
 	export FZF_DEFAULT_COMMAND="fd --type file --color=always"
 	export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} --ansi"
@@ -108,25 +133,29 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 
 ##################
-#     PYENV     ##
+#    TOOL INIT   ##
 ##################
-export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extensions"
-export PYENV_ROOT="$HOME/.pyenv"
+# Initialize development environment tools
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
-eval "$(zoxide init --cmd cd zsh)"
 eval "$(jenv init -)"
-
+eval "$(zoxide init --cmd cd zsh)"
 
 ##################
-#      P10K     ##
+#   COMPLETION   ##
 ##################
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# unset ZSH_AUTOSUGGEST_USE_ASYNC
-
+# Load and optimize completions
 autoload -Uz compinit && compinit
 if [[ ! ~/.zcompdump.zwc -nt ~/.zcompdump ]]; then
   zcompile -R -- ~/.zcompdump.zwc ~/.zcompdump
 fi
 
+
+##################
+#      P10K     ##
+##################
+# Load Powerlevel10k configuration
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Performance tweaks
+# unset ZSH_AUTOSUGGEST_USE_ASYNC

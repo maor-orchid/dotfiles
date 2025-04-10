@@ -3,18 +3,25 @@ return {
   event = "VeryLazy",
   version = false, -- Set this to "*" to always pull the latest release version, or set it to false to update to the latest code changes.
   opts = {
-    provider = "bedrock",
+    provider = "copilot",
     azure = {
       endpoint = "https://orchid-azure-openai-dev.openai.azure.com",
       api_version = "2024-12-01-preview",
       deployment = "gpt-4o-2024-05-13",
+      temperature = 0,
       max_tokens = 16384,
     },
     bedrock = {
       model = "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
       timeout = 30000, -- Timeout in milliseconds
       temperature = 0,
-      max_tokens = 8000,
+      max_tokens = 17000,
+      disable_tools = true,
+    },
+    copilot = {
+      model = "claude-3.7-sonnet",
+      temperature = 0,
+      max_tokens = 8192,
       disable_tools = true,
     },
   },
@@ -23,10 +30,9 @@ return {
   },
   build = "make",
   dependencies = {
-    "nvim-treesitter/nvim-treesitter",
-    "stevearc/dressing.nvim",
     "nvim-lua/plenary.nvim",
     "MunifTanjim/nui.nvim",
+    "stevearc/dressing.nvim",
     --- The below dependencies are optional,
     {
       -- Make sure to set this up properly if you have lazy=true

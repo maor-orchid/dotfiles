@@ -3,6 +3,8 @@
 --------------------------------------------------------------------------------
 vim.loader.enable()
 vim.g.mapleader = " "
+-- loaded_perl_provider = 0
+vim.g.loaded_perl_provider = 0
 
 --------------------------------------------------------------------------------
 -- UI Settings
@@ -12,19 +14,19 @@ if vim.fn.has('termguicolors') then
   vim.opt.termguicolors = true
 end
 
-vim.o.showmode = false       -- Don't show the current mode in the command line (statusline handles this)
-vim.o.showcmd = true         -- Shows (partial) command in status line
-vim.o.ruler = true           -- Show the line and column numbers of the cursor
-vim.o.number = true          -- Displays line numbers
-vim.o.relativenumber = true  -- Displays relative line numbers for easier navigation
-vim.o.signcolumn = 'yes:1'   -- Always show the sign column to prevent UI shifts
-vim.o.numberwidth = 3        -- Number column width
+vim.o.showmode = false      -- Don't show the current mode in the command line (statusline handles this)
+vim.o.showcmd = true        -- Shows (partial) command in status line
+vim.o.ruler = true          -- Show the line and column numbers of the cursor
+vim.o.number = true         -- Displays line numbers
+vim.o.relativenumber = true -- Displays relative line numbers for easier navigation
+vim.o.signcolumn = 'yes:1'  -- Always show the sign column to prevent UI shifts
+vim.o.numberwidth = 3       -- Number column width
 -- vim.o.statuscolumn = '%l %s' -- Status column format
-vim.o.laststatus = 2         -- Always show the status line (0: never, 1: ≥2 windows, 2: always, 3: always and ONLY last window)
-vim.o.scrolloff = 10         -- Minimal number of screen lines to keep above and below the cursor
-vim.o.so = 5                 -- Cursor can't get closer than 5 lines to end of screen
-vim.o.pumheight = 20         -- Limit the popup menu to 20 items
-vim.o.showmatch = true       -- Show matching brackets
+vim.o.laststatus = 2        -- Always show the status line (0: never, 1: ≥2 windows, 2: always, 3: always and ONLY last window)
+vim.o.scrolloff = 10        -- Minimal number of screen lines to keep above and below the cursor
+vim.o.so = 5                -- Cursor can't get closer than 5 lines to end of screen
+vim.o.pumheight = 20        -- Limit the popup menu to 20 items
+vim.o.showmatch = true      -- Show matching brackets
 
 -- Fill characters for UI elements
 vim.opt.fillchars = { -- Specifies characters used for various UI elements.
@@ -116,6 +118,16 @@ vim.opt.diffopt = vim.opt.diffopt + 'linematch:60' -- Improves the display of di
 --------------------------------------------------------------------------------
 -- Highlight Groups
 --------------------------------------------------------------------------------
+-- Snacks Highlights
+vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#45475A', bg = 'NONE' })
+vim.api.nvim_set_hl(0, 'SnacksPickerTitle', { bg = '#7aa2f7', fg = '#1f2335' })
+vim.api.nvim_set_hl(0, 'SnacksPickerPreview', { bg = '#1a1b26' })
+vim.api.nvim_set_hl(0, 'SnacksPickerList', { bg = '#1a1b26' })
+vim.api.nvim_set_hl(0, 'SnacksPickerListTitle', { bg = '#9ece6a', fg = '#1f2335' })
+vim.api.nvim_set_hl(0, 'SnacksPickerInputTitle', { bg = '#f7768e', fg = '#1f2335' })
+vim.api.nvim_set_hl(0, 'SnacksPickerInputBorder', { bg = '#1a1b26', fg = '#45475a' })
+vim.api.nvim_set_hl(0, 'SnacksPickerInputSearch', { bg = '#f7768e', fg = '#1f2335' })
+vim.api.nvim_set_hl(0, 'SnacksPickerInput', { bg = '#1a1b26' })
 -- Folding highlights
 vim.api.nvim_set_hl(0, "BlinkCmpGhostText", { fg = "#585d75", bg = "none" })
 vim.api.nvim_set_hl(0, 'Folded', { standout = true, ctermfg = 'LightBlue', ctermbg = 'DarkGrey' })

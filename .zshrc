@@ -13,6 +13,7 @@ fi
 ##################
 #    EXPORTS    ##
 ##################
+export BAT_THEME=tokyonight_night
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"

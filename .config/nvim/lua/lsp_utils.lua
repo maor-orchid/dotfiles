@@ -249,14 +249,13 @@ function M.configure_server(server, settings)
 
   -- Setup the server with error handling
   local success, err = pcall(function()
-    require('lspconfig')[server].setup(
-      vim.tbl_deep_extend('force', {
-        capabilities = capabilities,
-        silent = true,
-        flags = {
-          debounce_text_changes = 150,
-        },
-      }, settings or {})
+    vim.lsp.config(server, vim.tbl_deep_extend('force', {
+      capabilities = capabilities,
+      silent = true,
+      flags = {
+        debounce_text_changes = 150,
+      },
+    }, settings or {})
     )
   end)
 

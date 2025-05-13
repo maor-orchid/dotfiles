@@ -3,7 +3,7 @@ return {
     'nvim-lualine/lualine.nvim',
     dependencies = {
       'tzachar/local-highlight.nvim',
-      'AndreM222/copilot-lualine',
+      -- 'AndreM222/copilot-lualine',
     },
     config = function()
       require('lualine').setup({
@@ -49,7 +49,7 @@ return {
             },
           },
           lualine_x = {
-            { 'copilot', show_colors = true, show_loading = true },
+            -- { 'copilot', show_colors = true, show_loading = true },
           },
           lualine_y = {
             {

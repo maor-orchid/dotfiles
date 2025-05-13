@@ -1,5 +1,5 @@
 alias du='du -kh'
-alias cat='bat --style=numbers --theme=OneHalfDark'
+alias cat='bat --style=numbers --theme=tokyonight_night'
 alias df='df -kTh'
 alias grep='grep --color=auto'
 if ! type "eza" > /dev/null; then

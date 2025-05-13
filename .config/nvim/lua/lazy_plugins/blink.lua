@@ -16,6 +16,17 @@ return {
     opts = {
       keymap = {
         preset = 'super-tab',
+        ["<Tab>"] = {
+          function(cmp)
+            if vim.b[vim.api.nvim_get_current_buf()].nes_state then
+              cmp.hide()
+              return require("copilot-lsp.nes").apply_pending_nes()
+            end
+            return cmp.select_and_accept()
+          end,
+          "snippet_forward",
+          "fallback",
+        },
       },
       cmdline = {
         enabled = true,
@@ -45,6 +56,8 @@ return {
         ghost_text = {
           enabled = true,
           show_with_selection = true,
+          show_without_selection = true,
+          show_with_menu = true,
         },
         menu = {
           border = 'rounded',
@@ -157,7 +170,7 @@ return {
         },
       },
       sources = {
-        default = { 'avante', 'lsp', 'path', 'buffer', 'copilot' },
+        default = { 'avante', 'lsp', 'path', 'buffer', 'copilot_ls' },
         providers = {
           avante = {
             module = "blink-cmp-avante",
@@ -180,7 +193,7 @@ return {
           --     return items
           --   end,
           -- },
-          copilot = {
+          copilot_ls = {
             name = "[AI]",
             module = "blink-copilot",
             score_offset = 90,
@@ -233,11 +246,24 @@ return {
       },
     },
   },
-  -- {
-  --   "supermaven-inc/supermaven-nvim",
-  --   event = 'VeryLazy',
-  --   opts = {
-  --     disable_inline_completion = true,
-  --   },
-  -- }
+  {
+    "copilotlsp-nvim/copilot-lsp",
+    init = function()
+      vim.g.copilot_nes_debounce = 500
+      vim.lsp.enable("copilot_ls")
+      vim.keymap.set("n", "<tab>", function()
+        local _ = require("copilot-lsp.nes").walk_cursor_start_edit()
+            or (
+              require("copilot-lsp.nes").apply_pending_nes() and require("copilot-lsp.nes").walk_cursor_end_edit()
+            )
+      end)
+    end,
+  }
 }
+-- {
+--   "supermaven-inc/supermaven-nvim",
+--   event = 'VeryLazy',
+--   opts = {
+--     disable_inline_completion = true,
+--   },
+-- }

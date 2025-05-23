@@ -4,31 +4,125 @@
 #
 
 #
-# Antidote
+# ===== Antidote Package Manager =====
 #
-
-# zstyle ':antidote:bundle' file ${ZDOTDIR:-~}/.zsh_plugins.txt
 zstyle ':antidote:bundle' use-friendly-names 'yes'
-# disable sort when completing `git checkout`
-zstyle ':completion:*:git-checkout:*' sort false
 
-
-# set descriptions format to enable group support
-# NOTE: don't use escape sequences here, fzf-tab will ignore them
+#
+# ===== General Completion Settings =====
+#
+# Set descriptions format to enable group support
 zstyle ':completion:*:descriptions' format '[%d]'
-# zstyle ':completion:*:descriptions' format '-- %d --'
-# set list-colors to enable filename colorizing
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
-# force zsh not to show completion menu, which allows fzf-tab to capture the unambiguous prefix
-# zstyle ':completion:*' menu no
-# zstyle ':completion:*' menu select
-# preview directory's content with eza when completing cd
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
-zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
-# switch group using `<` and `>`
-zstyle ':fzf-tab:*' switch-group '<' '>'
-zstyle :omz:plugins:ssh-agent agent-forwarding on
-zstyle :omz:plugins:ssh-agent identities id_rsa
 
+# Set list-colors to enable filename colorizing
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+
+# Force zsh not to show completion menu, which allows fzf-tab to capture the unambiguous prefix
+zstyle ':completion:*' menu no
+
+# Show more verbose completion info when there are multiple matches
+zstyle ':completion:*' verbose true
+
+# Group matches and describe groups
+zstyle ':completion:*' group-name ''
+
+# Allow approximate matching
+zstyle ':completion:*' completer _complete _match _approximate
+zstyle ':completion:*:match:*' original only
+zstyle ':completion:*:approximate:*' max-errors 1 numeric
+
+#
+# ===== Docker Completion Settings =====
+#
+# Enable option stacking for docker commands (allows flags like -it together)
 zstyle ':completion:*:*:docker:*' option-stacking yes
 zstyle ':completion:*:*:docker-*:*' option-stacking yes
+
+# Standard docker completions for regular commands
+# zstyle ':completion:*:*:docker:*' tag-order 'commands options containers'
+# zstyle ':completion:*:*:docker:containers' format 'Containers'
+# zstyle ':completion:*:*:docker:images' format 'Images'
+# zstyle ':completion:*:*:docker:networks' format 'Networks'
+# zstyle ':completion:*:*:docker:volumes' format 'Volumes'
+
+# Enhanced previews for docker commands
+# zstyle ':fzf-tab:complete:docker:argument-1' fzf-preview 'case "$word" in
+#   logs|exec|start|stop|restart|rm) docker ps -a --format "ID: {{.ID}}\nNAME: {{.Names}}\nIMAGE: {{.Image}}\nSTATUS: {{.Status}}\nPORTS: {{.Ports}}" | grep -i "$word" || echo "No matching containers";;
+#   *) echo "Docker command: $word" ;;
+# esac'
+
+# Container preview for commands that work with containers
+# zstyle ':fzf-tab:complete:docker:(logs|exec|start|stop|restart|rm):argument-rest' fzf-preview 'docker ps -a --format "ID: {{.ID}}\nNAME: {{.Names}}\nIMAGE: {{.Image}}\nSTATUS: {{.Status}}" | grep -i "$word" || echo "No matching containers"'
+#
+# # Logs-specific preview that shows recent logs
+# zstyle ':fzf-tab:complete:docker:logs:argument-rest' fzf-preview 'docker ps -a --format "ID: {{.ID}} NAME: {{.Names}} [{{.Status}}]" | grep -i "$word";
+#   echo "\n--- Last 5 log lines ---"; 
+#   docker logs --tail 5 "$word" 2>/dev/null || echo "No logs available"'
+#
+#
+# ===== Git Completion Settings =====
+#
+# Disable sort when completing `git checkout`
+zstyle ':completion:*:git-checkout:*' sort false
+
+# More descriptive git command groups
+zstyle ':completion:*:*:git:*' tag-order 'common-commands branch-commands stash-commands remote-commands'
+zstyle ':completion:*:*:git:common-commands' format 'Common Commands'
+
+#
+# ===== FZF-Tab Settings =====
+#
+# Enable fzf-tab-tmux popup mode
+zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
+
+# Configure popup window appearance
+zstyle ':fzf-tab:*' popup-min-size 50 8
+zstyle ':fzf-tab:*' popup-pad 30 0
+
+# Position the preview window based on context
+zstyle ':fzf-tab:complete:*:*' fzf-flags --height=80% --layout=reverse
+
+# FZF-Tab navigation settings
+zstyle ':fzf-tab:*' switch-group '<' '>'
+zstyle ':fzf-tab:*' continuous-trigger 'ctrl-space'
+
+#
+# ===== File Preview Settings =====
+#
+# Directory navigation previews with eza
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
+
+# Text file preview with bat
+zstyle ':fzf-tab:complete:cat:*' fzf-preview 'bat --color=always --style=numbers --line-range=:100 $realpath 2>/dev/null || eza -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:bat:*' fzf-preview 'bat --color=always --style=numbers --line-range=:100 $realpath 2>/dev/null || eza -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:less:*' fzf-preview 'bat --color=always --style=numbers --line-range=:100 $realpath 2>/dev/null || eza -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:nano:*' fzf-preview 'bat --color=always --style=numbers --line-range=:100 $realpath 2>/dev/null || eza -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:vim:*' fzf-preview 'bat --color=always --style=numbers --line-range=:100 $realpath 2>/dev/null || eza -1 --color=always $realpath'
+
+#
+# ===== Git Preview Settings =====
+#
+# Git command previews with delta
+zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview \
+	'git diff $word | delta'
+zstyle ':fzf-tab:complete:git-log:*' fzf-preview \
+	'git log --color=always $word'
+zstyle ':fzf-tab:complete:git-help:*' fzf-preview \
+	'git help $word | bat -plman --color=always'
+zstyle ':fzf-tab:complete:git-show:*' fzf-preview \
+	'case "$group" in
+	"commit tag") git show --color=always $word ;;
+	*) git show --color=always $word | delta ;;
+	esac'
+zstyle ':fzf-tab:complete:git-checkout:*' fzf-preview \
+	'case "$group" in
+	"modified file") git diff $word | delta ;;
+	"recent commit object name") git show --color=always $word | delta ;;
+	*) git log --color=always $word ;;
+	esac'
+
+#
+# ===== SSH Agent Settings =====
+#
+zstyle :omz:plugins:ssh-agent agent-forwarding on
+zstyle :omz:plugins:ssh-agent identities id_rsa

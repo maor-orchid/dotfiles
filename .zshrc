@@ -15,7 +15,7 @@ fi
 ##################
 export BAT_THEME=tokyonight_night
 export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH"
+export PATH="$HOME/.dotnet/tools:$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"
 export HISTFILE=~/.zsh_history
 export HISTSIZE=100000
@@ -23,6 +23,7 @@ export SAVEHIST=100000
 export ZSH_TMUX_AUTOSTART=true
 export ZSH_TMUX_AUTOQUIT=false
 export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extensions"
+# export DOCKER_COMPLETION_SHOW_CONTAINER_IDS=yes
 # export LS_COLORS="$(vivid generate one-dark)"
 
 export HOME_CONF="$HOME/.config"

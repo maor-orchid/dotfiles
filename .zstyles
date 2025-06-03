@@ -26,10 +26,17 @@ zstyle ':completion:*' verbose true
 # Group matches and describe groups
 zstyle ':completion:*' group-name ''
 
-# Allow approximate matching
+# Allow approximate matching and integrate with fzf-tab
 zstyle ':completion:*' completer _complete _match _approximate
 zstyle ':completion:*:match:*' original only
 zstyle ':completion:*:approximate:*' max-errors 1 numeric
+zstyle ':completion:*:corrections' format '%F{green}%d (errors: %e)%f'
+zstyle ':completion:*' use-compctl false
+
+# Ensure corrections are shown in fzf-tab popup
+zstyle ':fzf-tab:*' continuous-trigger 'ctrl-space'
+zstyle ':fzf-tab:*' accept-line enter
+zstyle ':fzf-tab:*' single-group color header
 
 #
 # ===== Docker Completion Settings =====
@@ -85,6 +92,7 @@ zstyle ':fzf-tab:complete:*:*' fzf-flags --height=80% --layout=reverse
 # FZF-Tab navigation settings
 zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle ':fzf-tab:*' continuous-trigger 'ctrl-space'
+zstyle ':fzf-tab:*' show-group brief
 
 #
 # ===== File Preview Settings =====

@@ -15,7 +15,7 @@ fi
 ##################
 export BAT_THEME=tokyonight_night
 export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$HOME/.dotnet/tools:$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH"
+export PATH="$HOME/.dotnet/tools:$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH:/Users/maor/.local/bin"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"
 export HISTFILE=~/.zsh_history
 export HISTSIZE=100000

@@ -1,89 +1,15 @@
 ---@diagnostic disable: missing-fields
 local function setup()
-  require('nvim-treesitter.configs').setup({
-    indent = {
-      enable = true,
-      -- disable = { 'py', 'python' },
-    },
-    highlight = {
-      enable = true, -- false will disable the whole extension
-      disable = {
-        -- "python",
-      },                  -- list of language that will be disabled
-      custom_captures = { -- mapping of user defined captures to highlight groups
-        -- ["foo.bar"] = "Identifier"   -- highlight own capture @foo.bar with highlight group "Identifier", see :h nvim-treesitter-query-extensions
-      },
-    },
-    incremental_selection = {
-      enable = true,
-      keymaps = { -- mappings for incremental selection (visual mappings)
-        -- init_selection = 'gnn', -- maps in normal mode to init the node/scope selection
-        -- node_incremental = '<SPACE>',  -- increment to the upper named parent
-        node_incremental = 'v', -- increment to the upper scope (as defined in locals.scm)
-        node_decremental = 'V', -- decrement to the previous node
-      },
-    },
-    textobjects = {
-      lsp_interop = {
-        enable = true,
-      },
-      select = {
-        enable = true,
-        keymaps = {
-          -- You can use the capture groups defined in textobjects.scm
-          ['af'] = { query = '@function.outer', desc  = 'Select entire function definition' },
-          ['if'] = { query = '@function.inner', desc  = 'Select inner part of function definition' },
-          ['ac'] = { query = '@class.outer', desc = 'Select entire class definition' },
-          ['ic'] = { query = '@class.inner', desc = 'Select inner part of class region' },
-        },
-      },
-      swap = {
-        enable = true,
-        swap_next = {
-          ['<leader>gs'] = '@parameter.inner',
-        },
-        swap_previous = {
-          ['<leader>gS'] = '@parameter.inner',
-        },
-      },
-      move = {
-        enable = false,
-      },
-      ensure_installed = {
-        'python',
-        'c',
-        'cpp',
-        'json',
-        'bash',
-        'html',
-        'css',
-        'lua',
-      },
-    },
-  })
-
-  local ask_install = {}
-  function EnsureTSParserInstalled()
-    local parsers = require('nvim-treesitter.parsers')
-    local lang = parsers.get_buf_lang()
-    if parsers.get_parser_configs()[lang] and not parsers.has_parser(lang) and ask_install[lang] ~= false then
-      vim.schedule_wrap(function()
-        local res = vim.fn.confirm('Install treesitter parser for ' .. lang, '&Yes\n&No', 1)
-        if res == 1 then
-          vim.cmd('TSInstall ' .. lang)
-        else
-          ask_install[lang] = false
-        end
-      end)()
-    end
-  end
-
   local ts_au = vim.api.nvim_create_augroup('TsAu', { clear = true })
   vim.api.nvim_create_autocmd('FileType', {
     group = ts_au,
-    pattern = '*',
-    callback = function()
-      EnsureTSParserInstalled()
+    pattern = { '*' },
+    callback = function(args)
+      local ft = args['match']
+      if require('nvim-treesitter.parsers')[ft] ~= nil then
+        require('nvim-treesitter').install({ ft })
+        vim.treesitter.start()
+      end
     end,
   })
 end
@@ -91,13 +17,51 @@ end
 return {
   {
     'nvim-treesitter/nvim-treesitter',
+    lazy = false,
     build = ':TSUpdate',
     config = setup,
+    branch = 'main',
   },
   {
     'nvim-treesitter/nvim-treesitter-textobjects',
     dependencies = 'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
     event = 'VeryLazy',
+    opts = {
+      select = {
+        lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
+      }
+    },
+    keys = {
+      {
+        "af",
+        function()
+          require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
+        end,
+        mode = { "x", "o" }
+      },
+      {
+        "if",
+        function()
+          require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
+        end,
+        mode = { "x", "o" }
+      },
+      {
+        "ac",
+        function()
+          require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
+        end,
+        mode = { "x", "o" }
+      },
+      {
+        "ic",
+        function()
+          require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
+        end,
+        mode = { "x", "o" }
+      },
+    },
   },
   {
     "windwp/nvim-ts-autotag",
@@ -137,28 +101,9 @@ return {
     'andymass/vim-matchup',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     config = function()
-      require('nvim-treesitter.configs').setup({
-        matchup = {
-          enable = true, -- mandatory, false will disable the whole extension
-          disable = {},  -- optional, list of language that will be disabled
-          enable_quotes = true,
-        },
-      })
       vim.g.matchup_delim_stopline = 30000
       vim.g.matchup_matchparen_deferred = 5
     end,
-  },
-  {
-    'metiulekm/nvim-treesitter-endwise',
-    dependencies = 'nvim-treesitter/nvim-treesitter',
-    config = function()
-      require('nvim-treesitter.configs').setup({
-        endwise = {
-          enable = true,
-        },
-      })
-    end,
-    event = 'VeryLazy',
   },
   {
     'David-Kunz/treesitter-unit',

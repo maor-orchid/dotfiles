@@ -92,14 +92,6 @@ vim.api.nvim_create_autocmd('BufRead', {
   end,
 })
 
-vim.api.nvim_create_user_command('TSReload', function()
-  vim.cmd([[
-      write
-      edit
-      TSBufEnable highlight
-  ]])
-end, {})
-
 local function join_spaceless()
   local line = vim.fn.getline('.')
   local last_char = line:sub(-1)

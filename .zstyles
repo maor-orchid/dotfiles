@@ -35,7 +35,7 @@ zstyle ':completion:*' use-compctl false
 
 # Ensure corrections are shown in fzf-tab popup
 zstyle ':fzf-tab:*' continuous-trigger 'ctrl-space'
-zstyle ':fzf-tab:*' accept-line enter
+# zstyle ':fzf-tab:*' accept-line enter
 zstyle ':fzf-tab:*' single-group color header
 
 #

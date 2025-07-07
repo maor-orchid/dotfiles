@@ -1,6 +1,57 @@
 ---@diagnostic disable: missing-fields
 local function setup()
   local ts_au = vim.api.nvim_create_augroup('TsAu', { clear = true })
+  require('nvim-treesitter').install({
+    'asm',
+    'awk',
+    'bash',
+    'bibtex',
+    'c',
+    'cmake',
+    'cpp',
+    'css',
+    'csv',
+    'diff',
+    'dot',
+    'gitcommit',
+    'git_config',
+    'git_rebase',
+    'gpg',
+    'graphql',
+    'html',
+    'htmldjango',
+    'http',
+    'ispc',
+    'java',
+    'javascript',
+    'jinja',
+    'jinja_inline',
+    'json',
+    'latex',
+    'lua',
+    'make',
+    'markdown',
+    'markdown_inline',
+    'matlab',
+    'nginx',
+    'nm',
+    'n.so',
+    'passwd',
+    'pem',
+    'puppet',
+    'python',
+    'regex',
+    'rust',
+    'sql',
+    'ssh_config',
+    'strace',
+    'tmux',
+    'toml',
+    'tsv',
+    'vimdoc',
+    'yaml',
+    'zig',
+  })
   vim.api.nvim_create_autocmd('FileType', {
     group = ts_au,
     pattern = { '*' },
@@ -30,51 +81,51 @@ return {
     opts = {
       select = {
         lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
-      }
+      },
     },
     keys = {
       {
-        "af",
+        'af',
         function()
-          require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
+          require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects')
         end,
-        mode = { "x", "o" }
+        mode = { 'x', 'o' },
       },
       {
-        "if",
+        'if',
         function()
-          require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
+          require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects')
         end,
-        mode = { "x", "o" }
+        mode = { 'x', 'o' },
       },
       {
-        "ac",
+        'ac',
         function()
-          require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
+          require('nvim-treesitter-textobjects.select').select_textobject('@class.outer', 'textobjects')
         end,
-        mode = { "x", "o" }
+        mode = { 'x', 'o' },
       },
       {
-        "ic",
+        'ic',
         function()
-          require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
+          require('nvim-treesitter-textobjects.select').select_textobject('@class.inner', 'textobjects')
         end,
-        mode = { "x", "o" }
+        mode = { 'x', 'o' },
       },
     },
   },
   {
-    "windwp/nvim-ts-autotag",
-    dependencies = "nvim-treesitter/nvim-treesitter",
+    'windwp/nvim-ts-autotag',
+    dependencies = 'nvim-treesitter/nvim-treesitter',
     config = function()
       require('nvim-ts-autotag').setup({
         autotag = {
-          enable = true
-        }
+          enable = true,
+        },
       })
     end,
     lazy = true,
-    event = "VeryLazy"
+    event = 'VeryLazy',
   },
   {
     'm-demare/hlargs.nvim',

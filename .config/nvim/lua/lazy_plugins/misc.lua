@@ -12,8 +12,8 @@ return {
           cache = true,
           plugins = {
             auto = true,
-          }
-        }
+          },
+        },
       })
       vim.cmd('colorscheme tokyonight')
     end,
@@ -24,7 +24,7 @@ return {
     'tpope/vim-repeat',
     event = 'VeryLazy',
   },
-  { 'vim-scripts/dbext.vim',   ft = 'sql', enabled = false },
+  { 'vim-scripts/dbext.vim', ft = 'sql', enabled = false },
   {
     'wellle/targets.vim',
     event = 'VeryLazy',
@@ -49,7 +49,7 @@ return {
       'Llocate',
       'SudoEdit',
       'SudoWrite',
-    }
+    },
   },
 
   -- show mappings
@@ -64,7 +64,7 @@ return {
     'tommcdo/vim-lion',
     keys = {
       { 'gl', nil, desc = 'align right on character', mode = { 'n', 'v' } },
-      { 'gL', nil, desc = 'align left on character',  mode = { 'n', 'v' } },
+      { 'gL', nil, desc = 'align left on character', mode = { 'n', 'v' } },
     },
   },
 
@@ -88,7 +88,7 @@ return {
       -- load devicons
       require('nvim-web-devicons').setup({
         default = true,
-        variant = "dark",
+        variant = 'dark',
       })
     end,
   },
@@ -164,8 +164,8 @@ return {
         duration = {
           step = 10,
           total = 150,
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 }

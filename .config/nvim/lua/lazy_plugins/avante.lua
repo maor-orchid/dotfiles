@@ -1,14 +1,15 @@
 return {
-  "yetone/avante.nvim",
-  event = "VeryLazy",
+  'yetone/avante.nvim',
+  event = 'VeryLazy',
   version = false, -- Set this to "*" to always pull the latest release version, or set it to false to update to the latest code changes.
   opts = {
-    provider = "copilot",
+    provider = 'copilot',
     -- mode = "legacy",
     -- disabled_tools = { "python" },
     providers = {
       copilot = {
-        model = "gpt-4.1",
+        -- model = 'gpt-4.1',
+        model = 'claude-sonnet-4',
         extra_body_requests = {
           temperature = 0,
           -- max_tokens = 128000,
@@ -16,9 +17,9 @@ return {
         },
       },
       azure = {
-        endpoint = "https://orchid-azure-openai-dev.openai.azure.com",
-        api_version = "2024-12-01-preview",
-        deployment = "gpt-4o-2024-05-13",
+        endpoint = 'https://orchid-azure-openai-dev.openai.azure.com',
+        api_version = '2024-12-01-preview',
+        deployment = 'gpt-4o-2024-05-13',
         extra_body_requests = {
           temperature = 0,
           max_tokens = 16384,
@@ -26,7 +27,7 @@ return {
         -- disable_tools = true,
       },
       bedrock = {
-        model = "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
+        model = 'eu.anthropic.claude-3-7-sonnet-20250219-v1:0',
         extra_body_requests = {
           temperature = 0,
           max_tokens = 17000,
@@ -37,23 +38,38 @@ return {
     file_selector = {
       provider = 'snacks',
     },
+    input = {
+      provider = 'snacks',
+      provider_opts = {
+        -- Additional snacks.input options
+        title = 'Avante Input',
+        icon = ' ',
+      },
+    },
   },
-  build = "make",
+  build = 'make',
   dependencies = {
-    "nvim-lua/plenary.nvim",
-    "MunifTanjim/nui.nvim",
-    "stevearc/dressing.nvim",
-    "zbirenbaum/copilot.lua",
+    'nvim-lua/plenary.nvim',
+    'MunifTanjim/nui.nvim',
+    'stevearc/dressing.nvim',
+    'zbirenbaum/copilot.lua',
     {
       -- Make sure to set this up properly if you have lazy=true
       'MeanderingProgrammer/render-markdown.nvim',
       opts = {
-        file_types = { "markdown", "Avante" },
+        file_types = { 'markdown', 'Avante' },
       },
-      ft = { "markdown", "Avante" },
+      ft = { 'markdown', 'Avante' },
     },
   },
   keys = {
-    { "<leader>ao", function() require('avante.api').ask({ question = 'Optimize the following code' }) end, desc = "[O]ptimize [C]ode", mode = { 'v' } },
-  }
+    {
+      '<leader>ao',
+      function()
+        require('avante.api').ask({ question = 'Optimize the following code' })
+      end,
+      desc = '[O]ptimize [C]ode',
+      mode = { 'v' },
+    },
+  },
 }

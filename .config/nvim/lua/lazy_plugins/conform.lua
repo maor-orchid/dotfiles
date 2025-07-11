@@ -5,19 +5,22 @@ return {
   keys = {
     {
       -- Customize or remove this keymap to your liking
-      "<leader>F",
+      '<leader>F',
       function()
-        require("conform").format({ async = true, lsp_fallback = true })
+        require('conform').format({ async = true, lsp_fallback = true })
       end,
-      mode = "",
-      desc = "Format buffer",
+      mode = '',
+      desc = 'Format buffer',
     },
   },
   opts = {
     formatters = {
       ruff = {
         prepend_args = { '--line-length', 130 },
-      }
+      },
+      sql_formatter = {
+        prepend_args = { '--max-line-length', 130 },
+      },
     },
     formatters_by_ft = {
       json = { 'fixjson' },
@@ -25,11 +28,10 @@ return {
       python = { 'ruff_format', 'ruff_fix', 'ruff_organize_imports' },
       bash = { 'beautysh' },
       yaml = { 'yamlfmt' },
-      sql = { 'sqlfmt' },
-      lua = { "stylua" },
-      toml = { "taplo" },
-      sh = { "beautysh" },
+      sql = { 'sql_formatter' },
+      lua = { 'stylua' },
+      toml = { 'taplo' },
+      sh = { 'beautysh' },
     },
-
   },
 }

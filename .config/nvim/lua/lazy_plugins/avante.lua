@@ -35,6 +35,9 @@ return {
         -- disable_tools = true,
       },
     },
+    behaviour = {
+      enable_token_counting = false,
+    },
     file_selector = {
       provider = 'snacks',
     },

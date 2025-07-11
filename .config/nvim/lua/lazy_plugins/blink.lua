@@ -5,9 +5,9 @@ return {
     version = '*',
     dependencies = {
       'onsails/lspkind.nvim',
-      "saghen/blink.compat",
+      'saghen/blink.compat',
       'Kaiser-Yang/blink-cmp-avante',
-      "fang2hou/blink-copilot",
+      'fang2hou/blink-copilot',
     },
     event = 'InsertEnter',
     opts_extend = {
@@ -16,16 +16,16 @@ return {
     opts = {
       keymap = {
         preset = 'super-tab',
-        ["<Tab>"] = {
+        ['<Tab>'] = {
           function(cmp)
             if vim.b[vim.api.nvim_get_current_buf()].nes_state then
               cmp.hide()
-              return require("copilot-lsp.nes").apply_pending_nes()
+              return require('copilot-lsp.nes').apply_pending_nes()
             end
             return cmp.select_and_accept()
           end,
-          "snippet_forward",
-          "fallback",
+          'snippet_forward',
+          'fallback',
         },
       },
       cmdline = {
@@ -39,16 +39,20 @@ return {
           },
           list = {
             selection = {
-              preselect = false
+              preselect = false,
             },
           },
         },
         sources = function()
           local type = vim.fn.getcmdtype()
           -- Search forward and backward
-          if type == '/' or type == '?' then return { 'buffer' } end
+          if type == '/' or type == '?' then
+            return { 'buffer' }
+          end
           -- Commands
-          if type == ':' or type == '@' then return { 'cmdline' } end
+          if type == ':' or type == '@' then
+            return { 'cmdline' }
+          end
           return {}
         end,
       },
@@ -64,8 +68,8 @@ return {
           draw = {
             treesitter = { 'lsp', 'copilot' },
             columns = {
-              { 'label',      'kind_icon', gap = 1 },
-              { 'source_name' }
+              { 'label', 'kind_icon', gap = 1 },
+              { 'source_name' },
             },
             components = {
               -- ellipsis = false,
@@ -73,27 +77,27 @@ return {
               kind_icon = {
                 ellipsis = false,
                 text = function(ctx)
-                  local lspkind = require("lspkind")
+                  local lspkind = require('lspkind')
                   lspkind.init({
                     symbol_map = {
-                      Copilot = "",
-                    }
+                      Copilot = '',
+                    },
                   })
                   local icon = ctx.kind_icon
-                  if vim.tbl_contains({ "Path" }, ctx.source_name) then
-                    local dev_icon, _ = require("nvim-web-devicons").get_icon(ctx.label)
+                  if vim.tbl_contains({ 'Path' }, ctx.source_name) then
+                    local dev_icon, _ = require('nvim-web-devicons').get_icon(ctx.label)
                     if dev_icon then
                       icon = dev_icon
                     end
                   else
-                    icon = require("lspkind").symbolic(ctx.kind, {
-                      mode = "symbol",
+                    icon = require('lspkind').symbolic(ctx.kind, {
+                      mode = 'symbol',
                     })
                   end
 
                   return icon .. ctx.icon_gap
                 end,
-              }
+              },
               -- kind_icon = {
               --   ellipsis = false,
               --   text = function(ctx)
@@ -128,7 +132,7 @@ return {
         accept = {
           create_undo_point = true,
           auto_brackets = { enabled = false },
-        }
+        },
       },
 
       appearance = {
@@ -136,7 +140,7 @@ return {
         nerd_font_variant = 'mono',
         -- Blink does not expose its default kind icons so you must copy them all (or set your custom ones) and add Copilot
         kind_icons = {
-          Copilot = "",
+          Copilot = '',
           Text = '󰉿',
           Method = '󰊕',
           Function = '󰊕',
@@ -170,10 +174,10 @@ return {
         },
       },
       sources = {
-        default = { 'avante', 'lsp', 'path', 'buffer', 'copilot_ls' },
+        default = { 'avante', 'lsp', 'path', 'buffer', 'copilot' },
         providers = {
           avante = {
-            module = "blink-cmp-avante",
+            module = 'blink-cmp-avante',
             name = 'Avante',
           },
           -- supermaven = {
@@ -193,15 +197,15 @@ return {
           --     return items
           --   end,
           -- },
-          copilot_ls = {
-            name = "[AI]",
-            module = "blink-copilot",
+          copilot = {
+            name = '[AI]',
+            module = 'blink-copilot',
             score_offset = 90,
             async = true,
             transform_items = function(_, items)
-              local CompletionItemKind = require("blink.cmp.types").CompletionItemKind
+              local CompletionItemKind = require('blink.cmp.types').CompletionItemKind
               local kind_idx = #CompletionItemKind + 1
-              CompletionItemKind[kind_idx] = "Copilot"
+              CompletionItemKind[kind_idx] = 'Copilot'
               for _, item in ipairs(items) do
                 item.kind = kind_idx
               end
@@ -223,12 +227,16 @@ return {
               -- default to all visible buffers
               get_bufnrs = function()
                 return vim
-                    .iter(vim.api.nvim_list_wins())
-                    :map(function(win) return vim.api.nvim_win_get_buf(win) end)
-                    :filter(function(buf) return vim.bo[buf].buftype ~= 'nofile' end)
-                    :totable()
+                  .iter(vim.api.nvim_list_wins())
+                  :map(function(win)
+                    return vim.api.nvim_win_get_buf(win)
+                  end)
+                  :filter(function(buf)
+                    return vim.bo[buf].buftype ~= 'nofile'
+                  end)
+                  :totable()
               end,
-            }
+            },
           },
           path = {
             name = '[Path]',
@@ -238,27 +246,33 @@ return {
             opts = {
               trailing_slash = false,
               label_trailing_slash = true,
-              get_cwd = function(context) return vim.fn.expand(('#%d:p:h'):format(context.bufnr)) end,
+              get_cwd = function(context)
+                return vim.fn.expand(('#%d:p:h'):format(context.bufnr))
+              end,
               show_hidden_files_by_default = false,
-            }
+            },
           },
         },
       },
     },
   },
   {
-    "copilotlsp-nvim/copilot-lsp",
+    'copilotlsp-nvim/copilot-lsp',
+    enabled = true,
     init = function()
       vim.g.copilot_nes_debounce = 500
-      vim.lsp.enable("copilot_ls")
-      vim.keymap.set("n", "<tab>", function()
-        local _ = require("copilot-lsp.nes").walk_cursor_start_edit()
-            or (
-              require("copilot-lsp.nes").apply_pending_nes() and require("copilot-lsp.nes").walk_cursor_end_edit()
-            )
+      vim.lsp.enable('copilot_ls')
+      vim.keymap.set('n', '<tab>', function()
+        local _ = require('copilot-lsp.nes').walk_cursor_start_edit() or (require('copilot-lsp.nes').apply_pending_nes() and require('copilot-lsp.nes').walk_cursor_end_edit())
       end)
+      -- Clear copilot suggestion with Esc if visible, otherwise preserve default Esc behavior
+      vim.keymap.set('n', '<esc>', function()
+        if not require('copilot-lsp.nes').clear() then
+          -- fallback to other functionality
+        end
+      end, { desc = 'Clear Copilot suggestion or fallback' })
     end,
-  }
+  },
 }
 -- {
 --   "supermaven-inc/supermaven-nvim",

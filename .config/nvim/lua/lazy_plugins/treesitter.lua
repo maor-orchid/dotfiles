@@ -114,19 +114,19 @@ return {
       },
     },
   },
-  {
-    'windwp/nvim-ts-autotag',
-    dependencies = 'nvim-treesitter/nvim-treesitter',
-    config = function()
-      require('nvim-ts-autotag').setup({
-        autotag = {
-          enable = true,
-        },
-      })
-    end,
-    lazy = true,
-    event = 'VeryLazy',
-  },
+  -- {
+  --   'windwp/nvim-ts-autotag',
+  --   dependencies = 'nvim-treesitter/nvim-treesitter',
+  --   config = function()
+  --     require('nvim-ts-autotag').setup({
+  --       autotag = {
+  --         enable = true,
+  --       },
+  --     })
+  --   end,
+  --   lazy = true,
+  --   event = 'VeryLazy',
+  -- },
   {
     'm-demare/hlargs.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },

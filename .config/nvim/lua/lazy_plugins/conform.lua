@@ -18,9 +18,6 @@ return {
       ruff = {
         prepend_args = { '--line-length', 130 },
       },
-      sql_formatter = {
-        prepend_args = { '--max-line-length', 130 },
-      },
     },
     formatters_by_ft = {
       json = { 'fixjson' },

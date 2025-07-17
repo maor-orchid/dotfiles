@@ -1,166 +1,189 @@
 --------------------------------------------------------------------------------
--- Core Settings
+-- Core Settings (Global variables - set early for maximum effectiveness)
 --------------------------------------------------------------------------------
-vim.loader.enable()
-vim.g.mapleader = " "
+-- Note: vim.loader.enable() is already called in init.lua
+vim.g.mapleader = ' '
 vim.g.loaded_perl_provider = 0
-
---------------------------------------------------------------------------------
--- UI Settings
---------------------------------------------------------------------------------
--- Colors and appearance
-if vim.fn.has('termguicolors') then
-  vim.opt.termguicolors = true
-end
-
-vim.o.showmode = false      -- Don't show the current mode in the command line (statusline handles this)
-vim.o.showcmd = true        -- Shows (partial) command in status line
-vim.o.ruler = true          -- Show the line and column numbers of the cursor
-vim.o.number = true         -- Displays line numbers
-vim.o.relativenumber = true -- Displays relative line numbers for easier navigation
-vim.o.signcolumn = 'yes:1'  -- Always show the sign column to prevent UI shifts
-vim.o.numberwidth = 3       -- Number column width
--- vim.o.statuscolumn = '%l %s' -- Status column format
-vim.o.laststatus = 2        -- Always show the status line (0: never, 1: ≥2 windows, 2: always, 3: always and ONLY last window)
-vim.o.scrolloff = 10        -- Minimal number of screen lines to keep above and below the cursor
-vim.o.so = 5                -- Cursor can't get closer than 5 lines to end of screen
-vim.o.pumheight = 20        -- Limit the popup menu to 20 items
-vim.o.showmatch = true      -- Show matching brackets
-
--- Fill characters for UI elements
-vim.opt.fillchars = { -- Specifies characters used for various UI elements.
-  fold = " ", -- Placeholder character for folds.
-  foldopen = "", -- Icon to indicate an open fold.
-  foldclose = "", -- Icon to indicate a closed fold.
-  foldsep = " ", -- Separator between fold markers.
-  diff = "╱", -- Character for the diff view.
-  eob = " ", -- Placeholder for empty lines at the end of the buffer.
-}
-
--- Whitespace highlighting
+vim.g.loaded_python3_provider = 0 -- Disable unused providers for faster startup
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_node_provider = 0
 vim.g.better_whitespace_ctermcolor = 'red'
 vim.g.better_whitespace_guicolor = 'red'
 
 --------------------------------------------------------------------------------
--- Editor Behavior
+-- All Vim Options (Batched for maximum performance)
 --------------------------------------------------------------------------------
--- Text editing
-vim.o.encoding = 'utf-8'   -- Sets the default character encoding to UTF-8
-vim.o.textwidth = 120      -- Wraps text at 120 characters
-vim.o.backspace =
-'indent,eol,start'         -- Allows backspacing over indentation, line breaks, and the start of insert
-vim.o.inccommand = 'split' -- Preview substitutions live, as you type!
+-- Single batch operation for all vim options - much faster than individual calls
+local all_opts = {
+  -- UI Settings
+  termguicolors = vim.fn.has('termguicolors') == 1,
+  showmode = false, -- Don't show mode in command line (statusline handles this)
+  showcmd = true, -- Show partial command in status line
+  number = true, -- Line numbers
+  relativenumber = true, -- Relative line numbers for easier navigation
+  signcolumn = 'yes:1', -- Always show sign column to prevent UI shifts
+  numberwidth = 3, -- Number column width
+  laststatus = 2, -- Always show status line
+  scrolloff = 10, -- Lines to keep above/below cursor
+  pumheight = 20, -- Limit popup menu items
+  showmatch = true, -- Show matching brackets
 
--- Indentation
-vim.o.smartindent = true -- Enables smart indentation for new lines
-vim.o.autoindent = true  -- Copies indentation from the current line when starting a new one
-vim.o.tabstop = 2        -- Number of spaces a tab counts for
-vim.o.shiftwidth = 2     -- Number of spaces for each step of autoindent
-vim.o.expandtab = true   -- Use spaces instead of tabs
+  -- Editor Behavior
+  encoding = 'utf-8',
+  textwidth = 120,
+  backspace = 'indent,eol,start',
+  inccommand = 'split', -- Live preview of substitutions
 
--- Search
-vim.o.hlsearch = true  -- Highlights all search matches
-vim.o.incsearch = true -- Highlights matches as you type during a search
-vim.o.smartcase = true -- Makes searches case-sensitive if uppercase letters are used
+  -- Indentation
+  smartindent = true,
+  autoindent = true,
+  tabstop = 2,
+  shiftwidth = 2,
+  expandtab = true,
 
--- Mouse and clipboard
-vim.o.mouse = 'a' -- Enables mouse support
-vim.schedule(function()
-  vim.o.clipboard =
-  'unnamed,unnamedplus' -- Sets default yank/paste to the system clipboard (both * and + registers)
-end)
+  -- Search
+  hlsearch = true, -- Highlight search matches
+  incsearch = true, -- Incremental search
+  smartcase = true, -- Case-sensitive if uppercase used
+  ignorecase = true, -- Required for smartcase to work properly
 
--- Spell checking
-vim.o.spell = true              -- Enables spell checking
-vim.opt.spelllang = { 'en_us' } -- Sets the spell checking language to American English
+  -- Mouse and clipboard
+  mouse = 'a',
+  clipboard = 'unnamed,unnamedplus',
 
--- Window behavior
-vim.o.splitkeep = 'screen' -- Keeps splits aligned with the screen when resizing
-vim.o.hidden = true        -- Allows you to hide buffers without closing them
+  -- Spell checking
+  spell = true,
 
--- Timing
-vim.o.updatetime = 100 -- Reduces delay for swap writes and cursor highlight updates
-vim.o.timeoutlen = 500 -- Sets the time in milliseconds waited for a key code sequence to complete
+  -- Window behavior
+  splitkeep = 'screen',
+  hidden = true, -- Allow hidden buffers
+  splitbelow = true, -- Open horizontal splits below
+  splitright = true, -- Open vertical splits to right
 
--- History and session
-vim.o.history = 10000                  -- Store 10000 lines in the history
-vim.opt.shada = [[!,'100,<50,s10,h,%]] -- Configures session data saving (marks, command history, etc.)
-vim.o.autowrite = true                 -- Automatically saves the file before certain commands like `:next`
+  -- Performance timing
+  updatetime = 100, -- Faster cursor highlight updates
+  timeoutlen = 500, -- Key sequence timeout
+  ttimeoutlen = 10, -- Faster key code timeout
+
+  -- History and session
+  history = 10000,
+  autowrite = true, -- Auto-save before certain commands
+
+  -- File handling
+  swapfile = false, -- Disable swap files
+  backup = false, -- Disable backup files
+  writebackup = false, -- No backup during write
+  modeline = true, -- Enable modelines
+  undofile = true, -- Persistent undo
+
+  -- Folding
+  foldlevel = 99, -- Start with folds open
+  foldlevelstart = 99,
+  foldcolumn = '1',
+  foldminlines = 10,
+
+  -- Completion and LSP
+  completeopt = 'menu,menuone,noselect',
+  tagstack = true,
+  tabpagemax = 30,
+
+  -- Performance optimizations
+  lazyredraw = true, -- Don't redraw during macros
+  ttyfast = true, -- Faster terminal connection
+  regexpengine = 1, -- Use old regexp engine (often faster)
+  synmaxcol = 200, -- Limit syntax highlighting to 200 columns for performance
+}
+
+-- Apply all options in one batch for maximum performance
+for option, value in pairs(all_opts) do
+  vim.opt[option] = value
+end
+
+-- Special options that need different handling (done after main batch)
+vim.opt.spelllang = { 'en_us' }
+vim.opt.shada = [[!,'100,<50,s10,h,%]]
+vim.opt.undodir = vim.fn.stdpath('cache') .. '/undo'
+vim.opt.winborder = 'rounded'
+vim.opt.diffopt:append('linematch:60')
+vim.opt.fillchars = {
+  fold = ' ',
+  foldopen = '',
+  foldclose = '',
+  foldsep = ' ',
+  diff = '╱',
+  eob = ' ',
+}
+--------------------------------------------------------------------------------
+-- Highlight Groups (Batched for better performance)
+--------------------------------------------------------------------------------
+local highlights = {
+  -- Snacks Highlights
+  FloatBorder = { fg = '#45475A', bg = 'NONE' },
+  SnacksPickerTitle = { bg = '#7aa2f7', fg = '#1f2335' },
+  SnacksPickerPreview = { bg = '#1a1b26' },
+  SnacksPickerList = { bg = '#1a1b26' },
+  SnacksPickerListTitle = { bg = '#9ece6a', fg = '#1f2335' },
+  SnacksPickerInputTitle = { bg = '#f7768e', fg = '#1f2335' },
+  SnacksPickerInputBorder = { bg = '#1a1b26', fg = '#45475a' },
+  SnacksPickerInputSearch = { bg = '#f7768e', fg = '#1f2335' },
+  SnacksPickerInput = { bg = '#1a1b26' },
+
+  -- Completion and folding
+  BlinkCmpGhostText = { fg = '#585d75', bg = 'none' },
+  Folded = { standout = true, ctermfg = 'LightBlue', ctermbg = 'DarkGrey' },
+
+  -- General UI
+  MatchParen = { ctermbg = 'darkblue', bg = '#a0a0a0', italic = true },
+  Search = { bg = 'red' },
+  Normal = { fg = 'wheat', bg = 'black' },
+
+  -- LSP
+  LspInlayHint = { fg = '#74748d' },
+
+  -- Spelling
+  SpellCap = { fg = '#ffffff', bg = '#7f007f' },
+  SpellRare = { fg = '#ffffff', bg = '#00007f', underline = true },
+  SpellBad = { reverse = true, ctermfg = 'white', ctermbg = 'darkred', fg = '#ffffff', bg = '#7f0000', underline = true },
+  SpellLocal = { reverse = true, ctermfg = 'black', ctermbg = 'darkgreen', fg = '#ffffff', bg = '#7f0000', underline = true },
+
+  -- Debug
+  DapBreakpointNum = { fg = '#ff0000', ctermfg = 'red' },
+
+  -- Diagnostic line numbers
+  LspDiagnosticsLineNrError = { bg = '#51202A', fg = '#FF0000', bold = true },
+  LspDiagnosticsLineNrWarning = { bg = '#51412A', fg = '#FFA500', bold = true },
+  LspDiagnosticsLineNrInformation = { bg = '#1E535D', fg = '#00FFFF', bold = true },
+  LspDiagnosticsLineNrHint = { bg = '#1E205D', fg = '#0000FF', bold = true },
+}
+
+-- Apply all highlights in batch for better performance
+for group, opts in pairs(highlights) do
+  vim.api.nvim_set_hl(0, group, opts)
+end
 
 --------------------------------------------------------------------------------
--- File Handling
+-- Diagnostic Configuration (Optimized)
 --------------------------------------------------------------------------------
-vim.o.swapfile = false                             -- Disables swap files
-vim.o.backup = false                               -- Disables creation of backup files
-vim.o.modeline = true                              -- Enables modeline support (settings from file comments)
-vim.o.undofile = true                              -- Enables persistent undo
-vim.o.undodir = vim.fn.stdpath('cache') .. '/undo' -- Sets the undo directory
+local diagnostic_icons = {
+  ERROR = '',
+  WARN = '',
+  HINT = '',
+  INFO = '',
+}
 
---------------------------------------------------------------------------------
--- Folding Settings
---------------------------------------------------------------------------------
-vim.o.foldlevel = 99      -- Sets the initial fold level (expanded by default for ufo provider)
-vim.o.foldlevelstart = 99 -- Defines the fold level when a buffer is opened
-vim.o.foldcolumn = '1'    -- Enables a column to show fold markers
-vim.o.foldminlines = 10   -- Minimum number of lines for a fold to be worth showing in the UI
-
---------------------------------------------------------------------------------
--- Completion and LSP Settings
---------------------------------------------------------------------------------
-vim.o.completeopt = 'menu,menuone,noselect' -- Configure the behavior of the completion system
-vim.o.tagstack = true                       -- Keeps a stack of tag jumps for navigation
-vim.o.tabpagemax = 30                       -- Sets the maximum number of tab pages allowed
-
--- Diff options
-vim.opt.diffopt = vim.opt.diffopt + 'linematch:60' -- Improves the display of diffs
-
---------------------------------------------------------------------------------
--- Highlight Groups
---------------------------------------------------------------------------------
--- Snacks Highlights
-vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#45475A', bg = 'NONE' })
-vim.api.nvim_set_hl(0, 'SnacksPickerTitle', { bg = '#7aa2f7', fg = '#1f2335' })
-vim.api.nvim_set_hl(0, 'SnacksPickerPreview', { bg = '#1a1b26' })
-vim.api.nvim_set_hl(0, 'SnacksPickerList', { bg = '#1a1b26' })
-vim.api.nvim_set_hl(0, 'SnacksPickerListTitle', { bg = '#9ece6a', fg = '#1f2335' })
-vim.api.nvim_set_hl(0, 'SnacksPickerInputTitle', { bg = '#f7768e', fg = '#1f2335' })
-vim.api.nvim_set_hl(0, 'SnacksPickerInputBorder', { bg = '#1a1b26', fg = '#45475a' })
-vim.api.nvim_set_hl(0, 'SnacksPickerInputSearch', { bg = '#f7768e', fg = '#1f2335' })
-vim.api.nvim_set_hl(0, 'SnacksPickerInput', { bg = '#1a1b26' })
--- Folding highlights
-vim.api.nvim_set_hl(0, "BlinkCmpGhostText", { fg = "#585d75", bg = "none" })
-vim.api.nvim_set_hl(0, 'Folded', { standout = true, ctermfg = 'LightBlue', ctermbg = 'DarkGrey' })
-
--- General UI highlights
-vim.api.nvim_set_hl(0, 'MatchParen', { ctermbg = 'darkblue', bg = '#a0a0a0', italic = true })
-vim.api.nvim_set_hl(0, 'Search', { bg = 'red', })
-vim.api.nvim_set_hl(0, 'Normal', { fg = 'wheat', bg = 'black', })
-
--- LSP highlights
-vim.api.nvim_set_hl(0, 'LspInlayHint', { fg = '#74748d', })
-
--- Spelling highlights
-vim.api.nvim_set_hl(0, 'SpellCap', { fg = '#ffffff', bg = '#7f007f' })
-vim.api.nvim_set_hl(0, 'SpellRare', { fg = '#ffffff', bg = '#00007f', underline = true })
-vim.api.nvim_set_hl(0, 'SpellBad', {
-  reverse = true,
-  ctermfg = 'white',
-  ctermbg = 'darkred',
-  fg = '#ffffff',
-  bg = '#7f0000',
+vim.diagnostic.config({
+  severity_sort = true,
+  virtual_lines = false,
+  virtual_text = false,
+  signs = {
+    text = diagnostic_icons,
+    numhl = {
+      [vim.diagnostic.severity.ERROR] = 'LspDiagnosticsLineNrError',
+      [vim.diagnostic.severity.WARN] = 'LspDiagnosticsLineNrWarning',
+      [vim.diagnostic.severity.HINT] = 'LspDiagnosticsLineNrHint',
+      [vim.diagnostic.severity.INFO] = 'LspDiagnosticsLineNrInformation',
+    },
+  },
   underline = true,
-})
-vim.api.nvim_set_hl(0, 'SpellLocal', {
-  reverse = true,
-  ctermfg = 'black',
-  ctermbg = 'darkgreen',
-  fg = '#ffffff',
-  bg = '#7f0000',
-  underline = true,
-})
-
--- Debug highlights
-vim.api.nvim_set_hl(0, "DapBreakpointNum", {
-  fg = "#ff0000",  -- Red foreground for the number
-  ctermfg = "red", -- Terminal red foreground
+  update_in_insert = false,
 })

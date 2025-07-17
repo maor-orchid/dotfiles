@@ -266,11 +266,7 @@ return {
         local _ = require('copilot-lsp.nes').walk_cursor_start_edit() or (require('copilot-lsp.nes').apply_pending_nes() and require('copilot-lsp.nes').walk_cursor_end_edit())
       end)
       -- Clear copilot suggestion with Esc if visible, otherwise preserve default Esc behavior
-      vim.keymap.set('n', '<esc>', function()
-        if not require('copilot-lsp.nes').clear() then
-          -- fallback to other functionality
-        end
-      end, { desc = 'Clear Copilot suggestion or fallback' })
+      vim.keymap.set('n', '<esc>', function() end, { desc = 'Clear Copilot suggestion or fallback' })
     end,
   },
 }

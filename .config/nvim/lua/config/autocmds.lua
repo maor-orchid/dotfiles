@@ -9,7 +9,13 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
--- jinja
+-- Jinja detection (optimized with cached patterns)
+local jinja_patterns = {
+  vim.regex([=[{%.*%}]=]), -- {% ... %}
+  vim.regex([=[{{.*}}]=]), -- {{ ... }}
+  vim.regex([=[{#.*#}]=])  -- {# ... #} (comments)
+}
+
 vim.api.nvim_create_autocmd('FileType', {
   group = misc,
   pattern = { 'html.javascript', 'html', 'js', 'javascript' },
@@ -18,13 +24,6 @@ vim.api.nvim_create_autocmd('FileType', {
     if vim.bo.filetype:match('%.jinja$') then
       return
     end
-
-    -- Compile regex once
-    local jinja_patterns = {
-      vim.regex([=[{%.*%}]=]), -- {% ... %}
-      vim.regex([=[{{.*}}]=]), -- {{ ... }}
-      vim.regex([=[{#.*#}]=])  -- {# ... #} (comments)
-    }
 
     -- Check first 100 lines for jinja syntax
     local lines = vim.api.nvim_buf_get_lines(0, 0, 100, false)

@@ -16,7 +16,6 @@ vim.keymap.set('n', 'N', 'Nzzzv', { desc = 'Previous result' })
 -- remove search highlight
 vim.keymap.set('n', '<space>', '<CMD>nohlsearch<CR>', { silent = true })
 
-
 -- move between buffers
 -- vim.keymap.set('n', '<C-l>', '<Cmd>bnext<cr>')
 -- vim.keymap.set('n', '<C-j>', '<Cmd>bprev<cr>')
@@ -29,3 +28,9 @@ vim.keymap.set({ 'x', 'o' }, 'au', ':lua require"treesitter-unit".select(true)<C
 -- Escape and save changes.
 vim.keymap.set({ 's', 'i', 'n', 'v' }, '<C-s>', '<esc>:w<cr>', { desc = 'Exit insert mode and save changes.' })
 vim.keymap.set({ 's', 'i', 'n', 'v' }, '<C-S-s>', '<esc>:wa<cr>', { desc = 'Exit insert mode and save all changes.' })
+
+vim.keymap.set({ 'n' }, '<leader>rn', '<cmd>lua vim.lsp.buf.rename()<CR>', { desc = 'Rename symbol' })
+
+vim.keymap.set('n', '<leader>l', function()
+  vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end)

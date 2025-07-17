@@ -1,11 +1,11 @@
 return {
-  -- update language servers
+  { 'neovim/nvim-lspconfig' },
   {
     'mason-org/mason.nvim',
     dependencies = 'neovim/nvim-lspconfig',
     build = ':MasonUpdate',
     cmd = { 'Mason', 'MasonInstall', 'MasonUninstall' },
-    config = true
+    config = true,
   },
   {
     'mason-org/mason-lspconfig.nvim',

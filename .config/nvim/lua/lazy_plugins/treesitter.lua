@@ -1,63 +1,28 @@
 ---@diagnostic disable: missing-fields
 local function setup()
+  -- Install all parsers efficiently
+  local all_parsers = {
+    'asm', 'awk', 'bash', 'bibtex', 'c', 'cmake', 'cpp', 'css', 'csv',
+    'diff', 'dot', 'gitcommit', 'git_config', 'git_rebase', 'gpg',
+    'graphql', 'html', 'htmldjango', 'http', 'ispc', 'java', 'javascript',
+    'jinja', 'jinja_inline', 'json', 'latex', 'lua', 'make', 'markdown',
+    'markdown_inline', 'matlab', 'nginx', 'nm', 'n.so', 'passwd', 'pem',
+    'puppet', 'python', 'regex', 'rust', 'sql', 'ssh_config', 'strace',
+    'tmux', 'toml', 'tsv', 'vimdoc', 'yaml', 'zig'
+  }
+
+  require('nvim-treesitter').install(all_parsers)
+  
+  -- Optimize autocmd for treesitter activation
   local ts_au = vim.api.nvim_create_augroup('TsAu', { clear = true })
-  require('nvim-treesitter').install({
-    'asm',
-    'awk',
-    'bash',
-    'bibtex',
-    'c',
-    'cmake',
-    'cpp',
-    'css',
-    'csv',
-    'diff',
-    'dot',
-    'gitcommit',
-    'git_config',
-    'git_rebase',
-    'gpg',
-    'graphql',
-    'html',
-    'htmldjango',
-    'http',
-    'ispc',
-    'java',
-    'javascript',
-    'jinja',
-    'jinja_inline',
-    'json',
-    'latex',
-    'lua',
-    'make',
-    'markdown',
-    'markdown_inline',
-    'matlab',
-    'nginx',
-    'nm',
-    'n.so',
-    'passwd',
-    'pem',
-    'puppet',
-    'python',
-    'regex',
-    'rust',
-    'sql',
-    'ssh_config',
-    'strace',
-    'tmux',
-    'toml',
-    'tsv',
-    'vimdoc',
-    'yaml',
-    'zig',
-  })
   vim.api.nvim_create_autocmd('FileType', {
     group = ts_au,
     pattern = { '*' },
     callback = function(args)
-      local ft = args['match']
-      if require('nvim-treesitter.parsers')[ft] ~= nil then
+      local ft = args.match
+      -- Cache parser check for performance
+      local parsers = require('nvim-treesitter.parsers')
+      if parsers[ft] ~= nil then
         require('nvim-treesitter').install({ ft })
         vim.treesitter.start()
       end

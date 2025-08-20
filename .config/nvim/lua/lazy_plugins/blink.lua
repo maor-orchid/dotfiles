@@ -241,7 +241,7 @@ return {
           path = {
             name = '[Path]',
             module = 'blink.cmp.sources.path',
-            score_offset = 3,
+            score_offset = 95,
             fallbacks = { 'buffer' },
             opts = {
               trailing_slash = false,
@@ -262,11 +262,11 @@ return {
     init = function()
       vim.g.copilot_nes_debounce = 500
       vim.lsp.enable('copilot_ls')
-      vim.keymap.set('n', '<tab>', function()
+      vim.keymap.set('n', '<Space><Space>', function()
         local _ = require('copilot-lsp.nes').walk_cursor_start_edit() or (require('copilot-lsp.nes').apply_pending_nes() and require('copilot-lsp.nes').walk_cursor_end_edit())
       end)
       -- Clear copilot suggestion with Esc if visible, otherwise preserve default Esc behavior
-      vim.keymap.set('n', '<esc>', function() end, { desc = 'Clear Copilot suggestion or fallback' })
+      vim.keymap.set('n', '<ESC>', function() end, { desc = 'Clear Copilot suggestion or fallback' })
     end,
   },
 }

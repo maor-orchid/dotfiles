@@ -12,7 +12,7 @@ local function setup()
   }
 
   require('nvim-treesitter').install(all_parsers)
-  
+
   -- Optimize autocmd for treesitter activation
   local ts_au = vim.api.nvim_create_augroup('TsAu', { clear = true })
   vim.api.nvim_create_autocmd('FileType', {
@@ -130,4 +130,8 @@ return {
     'hiphish/rainbow-delimiters.nvim',
     event = 'VeryLazy',
   },
+  {
+    'nvim-treesitter/nvim-treesitter-context',
+    event = 'VeryLazy',
+  }
 }

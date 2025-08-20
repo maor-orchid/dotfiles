@@ -67,7 +67,7 @@ setopt hist_reduce_blanks      # Remove superfluous blanks from history items
 setopt inc_append_history      # Save history entries as soon as they are entered
 setopt share_history           # Share history between different instances of the shell
 setopt auto_cd                 # cd by typing directory name if it's not a command
-setopt correct_all             # Autocorrect commands
+setopt correct                 # Autocorrect commands
 setopt auto_list               # Automatically list choices on ambiguous completion
 setopt auto_menu               # Automatically use menu completion
 setopt complete_aliases        # Complete aliases

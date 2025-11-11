@@ -95,6 +95,9 @@ return {
   {
     'smjonas/inc-rename.nvim',
     cmd = 'IncRename',
+    opts = {
+      input_buffer_type = 'snacks',
+    },
     keys = {
       {
         'gt',
@@ -105,9 +108,6 @@ return {
         desc = 'Incremental rename',
       },
     },
-    config = function()
-      require('inc_rename').setup()
-    end,
   },
   -- live command preview
   {

@@ -1,6 +1,6 @@
 
   return {
-    "echasnovski/mini.hipatterns",
+    "nvim-mini/mini.hipatterns",
     event = "BufReadPre",
     config = function()
       require("mini.hipatterns").setup({

@@ -20,7 +20,7 @@ return {
           function(cmp)
             if vim.b[vim.api.nvim_get_current_buf()].nes_state then
               cmp.hide()
-              return require('copilot-lsp.nes').apply_pending_nes()
+              return require('copilot-lsp.nes').apply_pending_nes() and require('copilot-lsp.nes').walk_cursor_end_edit()
             end
             return cmp.select_and_accept()
           end,
@@ -180,23 +180,6 @@ return {
             module = 'blink-cmp-avante',
             name = 'Avante',
           },
-          -- supermaven = {
-          --   name = 'supermaven',
-          --   -- kind = '',
-          --   module = "blink.compat.source",
-          --   async = true,
-          --   enabled = true,
-          --   score_offset = 90,
-          --   transform_items = function(_, items)
-          --     local CompletionItemKind = require('blink.cmp.types').CompletionItemKind
-          --     local kind_idx = #CompletionItemKind + 1
-          --     CompletionItemKind[kind_idx] = 'Supermaven'
-          --     for _, item in ipairs(items) do
-          --       item.kind = kind_idx
-          --     end
-          --     return items
-          --   end,
-          -- },
           copilot = {
             name = '[AI]',
             module = 'blink-copilot',
@@ -270,10 +253,3 @@ return {
     end,
   },
 }
--- {
---   "supermaven-inc/supermaven-nvim",
---   event = 'VeryLazy',
---   opts = {
---     disable_inline_completion = true,
---   },
--- }

@@ -30,6 +30,9 @@ require("config.autocmds")
 -- Configure plugins.
 require("lazy").setup(plugins, {
 	ui = { border = "rounded" },
+	rocks = {
+		hererocks = true,
+	},
 	dev = { path = vim.g.projects_dir },
 	-- None of my plugins use luarocks so disable this.
 	performance = {
@@ -47,4 +50,3 @@ require("lazy").setup(plugins, {
 		},
 	},
 })
-

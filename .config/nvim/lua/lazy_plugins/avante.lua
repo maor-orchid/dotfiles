@@ -4,12 +4,11 @@ return {
   version = false, -- Set this to "*" to always pull the latest release version, or set it to false to update to the latest code changes.
   opts = {
     provider = 'copilot',
-    -- mode = "legacy",
-    -- disabled_tools = { "python" },
     providers = {
       copilot = {
         -- model = 'gpt-4.1',
-        model = 'claude-sonnet-4',
+        model = 'claude-sonnet-4.5',
+        -- model = 'grok-code-fast-1',
         extra_body_requests = {
           temperature = 0,
           -- max_tokens = 128000,
@@ -22,15 +21,14 @@ return {
         deployment = 'gpt-4o-2024-05-13',
         extra_body_requests = {
           temperature = 0,
-          max_tokens = 16384,
         },
         -- disable_tools = true,
       },
       bedrock = {
-        model = 'eu.anthropic.claude-3-7-sonnet-20250219-v1:0',
+        -- model = 'eu.anthropic.claude-3-7-sonnet-20250219-v1:0',
+        model = 'anthropic.claude-sonnet-4-5-20250929-v1:0',
         extra_body_requests = {
           temperature = 0,
-          max_tokens = 17000,
         },
         -- disable_tools = true,
       },

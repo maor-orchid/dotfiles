@@ -35,7 +35,7 @@ return {
     'nvim-treesitter/nvim-treesitter',
     lazy = false,
     build = ':TSUpdate',
-    config = setup,
+    opts = setup,
     branch = 'main',
   },
   {
@@ -96,7 +96,7 @@ return {
     'm-demare/hlargs.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     event = 'VeryLazy',
-    config = function()
+    opts = function()
       require('hlargs').setup({
         disable = function(_, bufnr)
           if vim.b.semantic_tokens then

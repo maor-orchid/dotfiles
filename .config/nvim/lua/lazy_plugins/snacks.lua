@@ -108,7 +108,7 @@ return {
           explorer = {
             matcher = { sort_empty = false, fuzzy = true, filename_bonus = true },
             auto_close = true,
-            focus = 'input',
+            -- focus = 'input',
             win = {
               list = {
                 keys = {

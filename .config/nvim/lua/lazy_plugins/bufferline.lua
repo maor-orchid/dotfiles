@@ -26,8 +26,8 @@ return {
     },
     keys = {
       -- Buffer navigation.
-      { '<S-TAB>', '<cmd>BufferLineCyclePrev<cr>', desc = 'Previous buffer' },
-      { '<TAB>', '<cmd>BufferLineCycleNext<cr>', desc = 'Next buffer' },
+      { '<C-l>', '<cmd>BufferLineCycleNext<cr>', desc = 'Next buffer' },
+      { '<C-h>', '<cmd>BufferLineCyclePrev<cr>', desc = 'Previous buffer' },
     },
   },
 }

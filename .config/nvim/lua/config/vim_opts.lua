@@ -104,7 +104,7 @@ vim.opt.spelllang = { 'en_us' }
 vim.opt.shada = [[!,'100,<50,s10,h,%]]
 vim.opt.undodir = vim.fn.stdpath('cache') .. '/undo'
 vim.opt.winborder = 'rounded'
-vim.opt.diffopt:append('linematch:60')
+vim.opt.diffopt = 'internal,filler,closeoff,indent-heuristic,linematch:60,algorithm:histogram'
 vim.opt.fillchars = {
   fold = ' ',
   foldopen = '',

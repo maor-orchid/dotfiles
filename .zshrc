@@ -1,14 +1,11 @@
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
-# Clone antidote if necessary.
-[[ -d $HOME/.antidote ]] ||
-  git clone --depth=1 https://github.com/mattmc3/antidote ${HOME}/.antidote
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
+[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+source "${ZINIT_HOME}/zinit.zsh"
 
 ##################
 #    EXPORTS    ##
@@ -22,6 +19,7 @@ export HISTSIZE=100000
 export SAVEHIST=100000
 export ZSH_TMUX_AUTOSTART=true
 export ZSH_TMUX_AUTOQUIT=false
+export EDITOR=nvim
 export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extensions"
 # export DOCKER_COMPLETION_SHOW_CONTAINER_IDS=yes
 # export LS_COLORS="$(vivid generate one-dark)"
@@ -92,8 +90,62 @@ zmodload zsh/terminfo
 #    PLUGINS    ##
 ##################
 # Load plugins with antidote
-source $HOME/.antidote/antidote.zsh
-antidote load
+# source $HOME/.antidote/antidote.zsh
+# antidote load
+## Zinit-based plugin loading (migrated from .zsh_plugins.txt)
+
+# --- Core helpers / completion utils ---
+
+# ez-compinit (you can later switch your compinit calls to use it if you want)
+zi light mattmc3/ez-compinit
+
+# --- Oh My Zsh plugins (via OMZ:: snippets, no OMZ install needed) ---
+
+zi snippet OMZ::plugins/sudo
+zi snippet OMZ::plugins/ssh
+zi snippet OMZ::plugins/docker
+zi snippet OMZ::plugins/docker-compose
+zi snippet OMZ::plugins/fancy-ctrl-z
+zi snippet OMZ::plugins/ssh-agent
+
+# sunlei/zsh-ssh, specific file
+zi ice pick"zsh-ssh.zsh"
+zi light sunlei/zsh-ssh
+
+# --- Theme: powerlevel10k ---
+
+# p10k theme repo; works with your existing p10k instant prompt and ~/.p10k.zsh
+zi ice depth"1"
+zi light romkatv/powerlevel10k
+
+# --- Tools ---
+
+# fzf-tab integration
+zi light Aloxaf/fzf-tab
+
+# --- Lazy-loaded plugins ---
+
+# fast-syntax-highlighting (Antidote had kind:defer)
+zi ice wait lucid
+zi light zdharma-continuum/fast-syntax-highlighting
+
+# zsh-autopair (also kind:defer)
+zi ice wait lucid
+zi light hlissner/zsh-autopair
+
+# --- Final plugins (completions & helpers) ---
+
+# Extra completions
+zi light zsh-users/zsh-completions
+
+# Autosuggestions (you already configure ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE above)
+# zi light zsh-users/zsh-autosuggestions
+# Autosuggestions
+zinit wait lucid atload'_zsh_autosuggest_start' light-mode for \
+    zsh-users/zsh-autosuggestions
+
+# History substring search (matches your keybindings)
+zi light zsh-users/zsh-history-substring-search
 
 ##################
 #      FZF      ##
@@ -135,22 +187,25 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 
 ##################
-#    TOOL INIT   ##
-##################
-# Initialize development environment tools
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-eval "$(jenv init -)"
-eval "$(zoxide init --cmd cd zsh)"
-
-##################
 #   COMPLETION   ##
 ##################
-# Load and optimize completions
+# Load and optimize completions FIRST (before tools that add completions)
 autoload -Uz compinit && compinit
 if [[ ! ~/.zcompdump.zwc -nt ~/.zcompdump ]]; then
   zcompile -R -- ~/.zcompdump.zwc ~/.zcompdump
 fi
+
+##################
+#    TOOL INIT   ##
+##################
+# Initialize development environment tools AFTER compinit
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(jenv init -)"
+
+# Initialize zoxide AFTER compinit to ensure completions work
+# Using --cmd cd to hijack the cd command
+eval "$(zoxide init --cmd cd zsh)"
 
 
 ##################

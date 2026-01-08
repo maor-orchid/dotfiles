@@ -5,7 +5,7 @@ return {
     version = '*',
     dependencies = {
       'onsails/lspkind.nvim',
-      'saghen/blink.compat',
+      -- 'saghen/blink.compat',
       'Kaiser-Yang/blink-cmp-avante',
       'fang2hou/blink-copilot',
     },
@@ -24,7 +24,6 @@ return {
             end
             return cmp.select_and_accept()
           end,
-          'snippet_forward',
           'fallback',
         },
       },
@@ -98,26 +97,6 @@ return {
                   return icon .. ctx.icon_gap
                 end,
               },
-              -- kind_icon = {
-              --   ellipsis = false,
-              --   text = function(ctx)
-              --     local kind_icon = require('lspkind').symbolic(ctx.kind, { mode = 'symbol' })
-              --     if ctx.source_name == 'co' then
-              --       kind_icon = ''
-              --     end
-              --     return kind_icon
-              --   end,
-              -- },
-              -- source_name = {
-              --   ellipsis = false,
-              --   text = function(ctx)
-              --     local source_name = ctx.source_name
-              --     if ctx.source_name == 'supermaven' then
-              --       source_name = '[SM]'
-              --     end
-              --     return source_name
-              --   end,
-              -- },
             },
           },
         },
@@ -183,7 +162,7 @@ return {
           copilot = {
             name = '[AI]',
             module = 'blink-copilot',
-            score_offset = 90,
+            score_offset = 30,
             async = true,
             transform_items = function(_, items)
               local CompletionItemKind = require('blink.cmp.types').CompletionItemKind
@@ -245,11 +224,22 @@ return {
     init = function()
       vim.g.copilot_nes_debounce = 500
       vim.lsp.enable('copilot_ls')
-      vim.keymap.set('n', '<Space><Space>', function()
-        local _ = require('copilot-lsp.nes').walk_cursor_start_edit() or (require('copilot-lsp.nes').apply_pending_nes() and require('copilot-lsp.nes').walk_cursor_end_edit())
-      end)
+      vim.keymap.set('n', '<tab>', function()
+        local bufnr = vim.api.nvim_get_current_buf()
+        local state = vim.b[bufnr].nes_state
+        if state then
+                    local _ = require('copilot-lsp.nes').walk_cursor_start_edit()
+                        or (
+                            require('copilot-lsp.nes').apply_pending_nes()
+                            and require('copilot-lsp.nes').walk_cursor_end_edit()
+          )
+          return nil
+        else
+          return '<C-i>'
+        end
+      end, { desc = 'Accept Copilot NES suggestion', expr = true })
       -- Clear copilot suggestion with Esc if visible, otherwise preserve default Esc behavior
-      vim.keymap.set('n', '<ESC>', function() end, { desc = 'Clear Copilot suggestion or fallback' })
+      -- vim.keymap.set('n', '<ESC>', function() end, { desc = 'Clear Copilot suggestion or fallback' })
     end,
   },
 }

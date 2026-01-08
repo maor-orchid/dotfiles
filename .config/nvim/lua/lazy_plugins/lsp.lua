@@ -1,3 +1,4 @@
+vim.lsp.on_type_formatting.enable()
 return {
   { 'neovim/nvim-lspconfig' },
   {

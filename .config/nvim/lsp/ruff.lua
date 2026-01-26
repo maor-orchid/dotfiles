@@ -21,35 +21,36 @@
 -- 	single_file_support = false,
 -- })
 --
-vim.lsp.config("ruff", {
-  on_attach = function(client, _)
-    if client.name ~= "ruff" then
-      return
-    end
+return {
+	on_attach = function(client, _)
+		if client.name ~= "ruff" then
+			return
+		end
 
-    -- Let Ruff do formatting & code actions:
-    -- (leave these true / don’t touch them OR explicitly set true)
-    client.server_capabilities.documentFormattingProvider = true
-    client.server_capabilities.documentRangeFormattingProvider = true
+		-- Let Ruff do formatting & code actions:
+		-- (leave these true / don’t touch them OR explicitly set true)
+		client.server_capabilities.documentFormattingProvider = true
+		client.server_capabilities.documentRangeFormattingProvider = true
 
-    -- Turn off things we don’t want from Ruff:
-    client.server_capabilities.hoverProvider = false
-    client.server_capabilities.definitionProvider = false
-    client.server_capabilities.referencesProvider = false
-    client.server_capabilities.documentSymbolProvider = false
-    client.server_capabilities.workspaceSymbolProvider = false
-    client.server_capabilities.renameProvider = false
-    client.server_capabilities.documentHighlightProvider = false
-    client.server_capabilities.completionProvider = false
-    client.server_capabilities.signatureHelpProvider = false
-  end,
-  init_options = {
-    settings = {
-      showSyntaxErrors = true,
-      organizeImports = true,
-      lint = { enable = true },
-      format = { preview = false, enable = true },
-    },
-  },
-  single_file_support = false,
-})
+		-- Turn off things we don’t want from Ruff:
+		client.server_capabilities.hoverProvider = false
+		client.server_capabilities.codeActionProvider = false
+		client.server_capabilities.definitionProvider = false
+		client.server_capabilities.referencesProvider = false
+		client.server_capabilities.documentSymbolProvider = false
+		client.server_capabilities.workspaceSymbolProvider = false
+		client.server_capabilities.renameProvider = false
+		client.server_capabilities.documentHighlightProvider = false
+		client.server_capabilities.completionProvider = false
+		client.server_capabilities.signatureHelpProvider = false
+	end,
+	init_options = {
+		settings = {
+			showSyntaxErrors = true,
+			organizeImports = true,
+			lint = { enable = true },
+			format = { preview = false, enable = true },
+		},
+	},
+	single_file_support = false,
+}

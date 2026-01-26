@@ -1,13 +1,11 @@
-vim.lsp.config("jsonls", {
+return {
+	filetypes = { "json", "jsonc" },
+	init_options = {
+		provideFormatter = true,
+	},
 	settings = {
-		jsonls = {
-			filetypes = { "json", "jsonc" },
-			init_options = {
-				provideFormatter = true,
-			},
-		},
 		json = {
 			validate = { enable = true },
 		},
 	},
-})
+}

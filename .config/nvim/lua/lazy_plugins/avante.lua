@@ -6,9 +6,7 @@ return {
     provider = 'copilot',
     providers = {
       copilot = {
-        -- model = 'gpt-4.1',
-        model = 'claude-sonnet-4.5',
-        -- model = 'grok-code-fast-1',
+        model = 'claude-sonnet-4.6',
         extra_body_requests = {
           temperature = 0,
           -- max_tokens = 128000,

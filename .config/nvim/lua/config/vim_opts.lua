@@ -28,6 +28,7 @@ local all_opts = {
   pumheight = 20, -- Limit popup menu items
   showmatch = true, -- Show matching brackets
 
+
   -- Editor Behavior
   encoding = 'utf-8',
   textwidth = 120,

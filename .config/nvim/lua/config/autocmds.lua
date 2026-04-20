@@ -168,8 +168,6 @@ end
 
 vim.api.nvim_create_user_command('AddIgnoreType', add_ignore_type, { range = true })
 
-vim.keymap.set({ 'n', 'v' }, '<TAB>', '<cmd>AddIgnoreType<cr>', { silent = true })
-
 local progress = vim.defaulttable()
 local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
 local notify_timers = {}

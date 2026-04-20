@@ -13,9 +13,9 @@ local function setup()
     'csv',
     'diff',
     'dot',
-    'gitcommit',
     'git_config',
     'git_rebase',
+    'gitcommit',
     'gpg',
     'graphql',
     'html',
@@ -47,6 +47,7 @@ local function setup()
     'toml',
     'tsv',
     'vimdoc',
+    'xml',
     'yaml',
     'zig',
   }

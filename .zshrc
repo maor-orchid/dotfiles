@@ -216,3 +216,6 @@ eval "$(zoxide init --cmd cd zsh)"
 
 # Performance tweaks
 # unset ZSH_AUTOSUGGEST_USE_ASYNC
+
+# opencode
+export PATH=/Users/maor/.opencode/bin:$PATH

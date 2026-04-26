@@ -2,14 +2,17 @@
 return {
   'saghen/blink.cmp',
   version = 'v2.*',
-  build = 'cargo  build --release',
-
   dependencies = {
+    'saghen/blink.lib',
     'onsails/lspkind.nvim',
     'fang2hou/blink-copilot',
-    -- 'saghen/blink.compat',
-    -- 'Kaiser-Yang/blink-cmp-avante',
   },
+  build = function()
+    -- build the fuzzy matcher, wait up to 60 seconds
+    -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
+    require('blink.cmp').build():wait(60000)
+  end,
+
   opts = {
     fuzzy = {
       frecency = {
@@ -41,18 +44,21 @@ return {
           },
         },
       },
-      sources = function()
-        local type = vim.fn.getcmdtype()
-        -- Search forward and backward
-        if type == '/' or type == '?' then
-          return { 'buffer' }
-        end
-        -- Commands
-        if type == ':' or type == '@' then
-          return { 'cmdline' }
-        end
-        return {}
-      end,
+      sources = {
+        default = function()
+          local type = vim.fn.getcmdtype()
+
+          if type == '/' or type == '?' then
+            return { 'buffer' }
+          end
+
+          if type == ':' or type == '@' then
+            return { 'cmdline' }
+          end
+
+          return {}
+        end,
+      },
     },
     completion = {
       ghost_text = {
@@ -154,10 +160,6 @@ return {
     sources = {
       default = { 'lsp', 'path', 'buffer', 'copilot' },
       providers = {
-        -- avante = {
-        --   module = 'blink-cmp-avante',
-        --   name = 'Avante',
-        -- },
         copilot = {
           name = '[AI]',
           module = 'blink-copilot',

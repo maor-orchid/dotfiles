@@ -126,8 +126,11 @@ zi light Aloxaf/fzf-tab
 # --- Lazy-loaded plugins ---
 
 # fast-syntax-highlighting (Antidote had kind:defer)
-zi ice wait lucid
-zi light zdharma-continuum/fast-syntax-highlighting
+# zi ice wait lucid
+# zi light zdharma-continuum/fast-syntax-highlighting
+#
+zinit ice as"program" from"gh-r" pick"zsh-patina-*/zsh-patina" atload'eval "$(zsh-patina activate)"'
+zinit light michel-kraemer/zsh-patina
 
 # zsh-autopair (also kind:defer)
 zi ice wait lucid

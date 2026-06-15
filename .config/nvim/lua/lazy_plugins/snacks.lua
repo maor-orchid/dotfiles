@@ -1,31 +1,43 @@
 return {
-  "folke/snacks.nvim",
+  'folke/snacks.nvim',
   dependencies = {
     'nvim-tree/nvim-web-devicons',
   },
   priority = 1000,
   lazy = false,
   config = function()
-    vim.api.nvim_set_hl(0, "RainbowRed", { fg = "#E06C75" })
-    vim.api.nvim_set_hl(0, "RainbowYellow", { fg = "#E5C07B" })
-    vim.api.nvim_set_hl(0, "RainbowBlue", { fg = "#61AFEF" })
-    vim.api.nvim_set_hl(0, "RainbowOrange", { fg = "#D19A66" })
-    vim.api.nvim_set_hl(0, "RainbowGreen", { fg = "#98C379" })
-    vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#C678DD" })
-    vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
+    vim.api.nvim_set_hl(0, 'RainbowRed', { fg = '#E06C75' })
+    vim.api.nvim_set_hl(0, 'RainbowYellow', { fg = '#E5C07B' })
+    vim.api.nvim_set_hl(0, 'RainbowBlue', { fg = '#61AFEF' })
+    vim.api.nvim_set_hl(0, 'RainbowOrange', { fg = '#D19A66' })
+    vim.api.nvim_set_hl(0, 'RainbowGreen', { fg = '#98C379' })
+    vim.api.nvim_set_hl(0, 'RainbowViolet', { fg = '#C678DD' })
+    vim.api.nvim_set_hl(0, 'RainbowCyan', { fg = '#56B6C2' })
+    -- Settle re-render: ~1.5s after the dashboard opens, fast git/gh commands have
+    -- finished and cached. A single update() then re-renders everything from the
+    -- (clean, no-process) cache, replacing any [Process exited 0] from live runs.
+    vim.api.nvim_create_autocmd('User', {
+      pattern = 'SnacksDashboardOpened',
+      group   = vim.api.nvim_create_augroup('snacks_dashboard_settle', { clear = true }),
+      callback = function()
+        vim.defer_fn(function() pcall(Snacks.dashboard.update) end, 1500)
+      end,
+    })
+
     require('snacks').setup({
       explorer = {
-        replace_netrw = true,
+        replace_netrw = false,
       },
+      dashboard = require('config.snacks_dashboard'),
       bigfile = {
         enabled = true,
-        notify = true,            -- show notification when big file detected
+        notify = true, -- show notification when big file detected
         size = 1.5 * 1024 * 1024, -- 1.5MB
         -- Enable or disable features when big file detected
         ---@param ctx {buf: number, ft:string}
         setup = function(ctx)
           vim.cmd([[NoMatchParen]])
-          Snacks.util.wo(0, { foldmethod = "manual", statuscolumn = "", conceallevel = 0 }) ---@diagnostic disable-line
+          Snacks.util.wo(0, { foldmethod = 'manual', statuscolumn = '', conceallevel = 0 }) ---@diagnostic disable-line
           vim.b.minianimate_disable = true
           vim.schedule(function()
             vim.bo[ctx.buf].syntax = ctx.ft
@@ -36,12 +48,12 @@ return {
         enable = true,
         animate = {
           duration = { step = 15, total = 250 },
-          easing = "linear",
+          easing = 'linear',
         },
         spamming = 10, -- threshold for spamming detection
         -- what buffers to animate
         filter = function(buf)
-          return vim.g.snacks_scroll ~= false and vim.b[buf].snacks_scroll ~= false and vim.bo[buf].buftype ~= "terminal"
+          return vim.g.snacks_scroll ~= false and vim.b[buf].snacks_scroll ~= false and vim.bo[buf].buftype ~= 'terminal'
         end,
       },
       indent = {
@@ -49,13 +61,13 @@ return {
         scope = {
           char = '┃',
           hl = {
-            "RainbowRed",
-            "RainbowYellow",
-            "RainbowBlue",
-            "RainbowOrange",
-            "RainbowGreen",
-            "RainbowViolet",
-            "RainbowCyan",
+            'RainbowRed',
+            'RainbowYellow',
+            'RainbowBlue',
+            'RainbowOrange',
+            'RainbowGreen',
+            'RainbowViolet',
+            'RainbowCyan',
           },
         },
         animate = {
@@ -105,6 +117,9 @@ return {
           },
         },
         sources = {
+          smart = {
+            filter = { cwd = true }, -- only show recent files from current project
+          },
           explorer = {
             matcher = { sort_empty = false, fuzzy = true, filename_bonus = true },
             auto_close = true,
@@ -113,7 +128,7 @@ return {
               list = {
                 keys = {
                   ['<c-n>'] = 'close',
-                }
+                },
               },
             },
           },
@@ -123,7 +138,7 @@ return {
       bufdelete = { enabled = true },
       debug = { enabled = false },
       input = { enabled = true },
-      git = { enabled = false },
+      git = { enabled = true },
       gitbrowse = { enabled = false },
       lazygit = { enabled = true },
       notify = { enabled = true },
@@ -141,22 +156,88 @@ return {
       win = { enabled = true },
       styles = {
         notification = {
-          wo = { wrap = true } -- Wrap notifications
-        }
-      }
+          wo = { wrap = true }, -- Wrap notifications
+        },
+      },
     })
   end,
   keys = {
-    { "<c-n>",      function() Snacks.picker.explorer({ auto_close = true, focus = 'list' }) end, desc = "Toggle File Explorer" },
-    { "<leader>gg", function() Snacks.lazygit() end,                                              desc = "Lazygit" },
-    { "<leader>bd", function() Snacks.bufdelete() end,                                            desc = "Delete Buffer" },
-    { "<leader>pp", function() Snacks.picker.smart() end,                                         desc = "Open file" },
-    { "<leader>pP", function() Snacks.picker.files() end,                                         desc = 'Find files' },
-    { '<leader>*',  function() Snacks.picker.grep_word() end,                                     desc = '[F]iles [G]rep current string' },
-    { '<leader>/',  function() Snacks.picker.grep() end,                                          desc = 'Files grep' },
-    { '<leader>b',  function() Snacks.picker.buffers() end,                                       desc = 'List [B]uffers' },
-    { '<leader>n',  function() Snacks.picker.notifications() end,                                 desc = 'Show [N]otifications History' },
-    { "gd",         function() Snacks.picker.lsp_definitions() end,                               desc = "Goto Definition" },
-    { "gr",         function() Snacks.picker.lsp_references() end,                                desc = "References" },
+    {
+      '<c-n>',
+      function()
+        Snacks.picker.explorer({ auto_close = true, focus = 'list' })
+      end,
+      desc = 'Toggle File Explorer',
+    },
+    {
+      '<leader>gg',
+      function()
+        Snacks.lazygit()
+      end,
+      desc = 'Lazygit',
+    },
+    {
+      '<leader>bd',
+      function()
+        Snacks.bufdelete()
+      end,
+      desc = 'Delete Buffer',
+    },
+    {
+      '<leader>pp',
+      function()
+        Snacks.picker.smart()
+      end,
+      desc = 'Open file',
+    },
+    {
+      '<leader>pP',
+      function()
+        Snacks.picker.files()
+      end,
+      desc = 'Find files',
+    },
+    {
+      '<leader>*',
+      function()
+        Snacks.picker.grep_word()
+      end,
+      desc = '[F]iles [G]rep current string',
+    },
+    {
+      '<leader>/',
+      function()
+        Snacks.picker.grep()
+      end,
+      desc = 'Files grep',
+    },
+    {
+      '<leader>b',
+      function()
+        Snacks.picker.buffers()
+      end,
+      desc = 'List [B]uffers',
+    },
+    {
+      '<leader>n',
+      function()
+        Snacks.picker.notifications()
+      end,
+      desc = 'Show [N]otifications History',
+    },
+    {
+      'gd',
+      function()
+        Snacks.picker.lsp_definitions()
+      end,
+      desc = 'Goto Definition',
+    },
+    {
+      'gr',
+      function()
+        Snacks.picker.lsp_references()
+      end,
+      desc = 'References',
+    },
   },
 }

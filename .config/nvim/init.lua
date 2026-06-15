@@ -30,6 +30,7 @@ require("config.autocmds")
 -- Configure plugins.
 require("lazy").setup(plugins, {
 	ui = { border = "rounded" },
+	git = { timeout = 300 },
 	rocks = {
 		hererocks = true,
 	},

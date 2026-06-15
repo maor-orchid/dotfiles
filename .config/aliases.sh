@@ -2,7 +2,7 @@ alias du='du -kh'
 alias cat='bat --style=numbers --theme=tokyonight_night'
 alias df='df -kTh'
 alias grep='grep --color=auto'
-if ! type "eza" > /dev/null; then
+if (( ! $+commands[eza] )); then
 	echo "eza not installed (install using cargo). resorting to plain ls"
 	alias ls='ls -hF --color'
 	alias ll='ls -al'

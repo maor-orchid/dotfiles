@@ -4,11 +4,6 @@
 #
 
 #
-# ===== Antidote Package Manager =====
-#
-zstyle ':antidote:bundle' use-friendly-names 'yes'
-
-#
 # ===== General Completion Settings =====
 #
 # Set descriptions format to enable group support

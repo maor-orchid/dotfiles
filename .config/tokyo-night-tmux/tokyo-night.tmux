@@ -25,11 +25,11 @@ set -g status-style bg="#1A1B26"
 
 SCRIPTS_PATH="$HOME/.config/tokyo-night-tmux/src"
 
-window_id_style="none"
+# window_id_style matches @tokyo-night-tmux_window_id_style in .tmux.conf
+# (kept as a simple assignment — source-file ignores the shebang and parses
+#  this file as tmux config, so bash subshells cannot be used here)
+window_id_style="digital"
 
-cmus_status="#($SCRIPTS_PATH/music-tmux-statusbar.sh)"
-# git_status="#($SCRIPTS_PATH/git-status.sh #{pane_current_path})"
-# wb_git_status="#($SCRIPTS_PATH/wb-git-status.sh #{pane_current_path} &)"
 window_number="#($SCRIPTS_PATH/custom-number.sh #I $window_id_style)"
 
 #+--- Bars LEFT ---+
@@ -43,6 +43,5 @@ set -g window-status-current-format "#[fg=#44dfaf,bg=#1F2335]  #[fg=#a9b1d6]$
 set -g window-status-format "#[fg=#c0caf5,bg=default,none,dim] $window_number #W#[nobold,dim]#[fg=yellow,blink] #{?window_last_flag,󰁯 ,} "
 
 #+--- Bars RIGHT ---+
-# set -g status-right "$cmus_status#[fg=#a9b1d6,bg=#24283B]  %Y-%m-%d #[]❬ %H:%M $git_status$wb_git_status"
-set -g status-right "$cmus_status#[fg=#a9b1d6,bg=#24283B]  %Y-%m-%d #[]❬ %H:%M"
+set -g status-right "#[fg=#a9b1d6,bg=#24283B]  %Y-%m-%d #[]❬ %H:%M"
 set -g window-status-separator ""

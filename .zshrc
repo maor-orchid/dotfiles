@@ -11,14 +11,11 @@ source "${ZINIT_HOME}/zinit.zsh"
 #    EXPORTS    ##
 ##################
 export BAT_THEME=tokyonight_night
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$HOME/.dotnet/tools:$HOME/bin:$PYENV_ROOT/bin:$HOME/.jenv/bin:/opt/homebrew/opt/curl/bin:$PATH:/Users/maor/.local/bin"
+export PATH="$HOME/.dotnet/tools:$HOME/bin:$HOME/.fzf/bin:/opt/homebrew/opt/curl/bin:$PATH:/Users/maor/.local/bin"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"
 export HISTFILE=~/.zsh_history
 export HISTSIZE=100000
 export SAVEHIST=100000
-export ZSH_TMUX_AUTOSTART=true
-export ZSH_TMUX_AUTOQUIT=false
 export EDITOR=nvim
 export PYTHON_CONFIGURE_OPTS="--enable-shared --enable-loadable-sqlite-extensions"
 # export DOCKER_COMPLETION_SHOW_CONTAINER_IDS=yes
@@ -74,14 +71,6 @@ setopt complete_aliases        # Complete aliases
 zmodload zsh/terminfo
 
 ##################
-#   Functions   ##
-##################
-# Autoload functions you might want to use with antidote.
-# ZFUNCDIR=$HOME/functions/
-# fpath=($ZFUNCDIR $fpath)
-# autoload -Uz $fpath[1]/*(.:t)
-
-##################
 #    ZSTYLES    ##
 ##################
 [[ -e $HOME/.zstyles ]] && source $HOME/.zstyles
@@ -89,24 +78,34 @@ zmodload zsh/terminfo
 ##################
 #    PLUGINS    ##
 ##################
-# Load plugins with antidote
-# source $HOME/.antidote/antidote.zsh
-# antidote load
-## Zinit-based plugin loading (migrated from .zsh_plugins.txt)
+## Zinit-based plugin loading
 
 # --- Core helpers / completion utils ---
 
-# ez-compinit (you can later switch your compinit calls to use it if you want)
+# Custom completions must be on fpath before ez-compinit runs
+fpath+=("/Users/maor/.zsh/completions")
+fpath+=("${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions")
+
+# ez-compinit defers compinit to first prompt, replays compdef queue,
+# and compiles .zcompdump in background — do not call compinit manually
 zi light mattmc3/ez-compinit
 
 # --- Oh My Zsh plugins (via OMZ:: snippets, no OMZ install needed) ---
 
 zi snippet OMZ::plugins/sudo
-zi snippet OMZ::plugins/ssh
-zi snippet OMZ::plugins/docker
-zi snippet OMZ::plugins/docker-compose
-zi snippet OMZ::plugins/fancy-ctrl-z
 zi snippet OMZ::plugins/ssh-agent
+
+# Deferred — not needed before first prompt
+zi ice wait lucid; zi snippet OMZ::plugins/docker-compose
+zi ice wait lucid; zi snippet OMZ::plugins/fancy-ctrl-z
+
+# Docker completion — generated once and cached; no OMZ snippet needed
+zinit ice wait lucid atload'
+  if (( $+commands[docker] )) && [[ ! -f "${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions/_docker" ]]; then
+    mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions"
+    docker completion zsh >| "${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions/_docker"
+  fi
+' for zdharma-continuum/null
 
 # sunlei/zsh-ssh, specific file
 zi ice pick"zsh-ssh.zsh"
@@ -129,8 +128,6 @@ zi light Aloxaf/fzf-tab
 # zi ice wait lucid
 # zi light zdharma-continuum/fast-syntax-highlighting
 #
-zinit ice as"program" from"gh-r" pick"zsh-patina-*/zsh-patina" atload'eval "$(zsh-patina activate)"'
-zinit light michel-kraemer/zsh-patina
 
 # zsh-autopair (also kind:defer)
 zi ice wait lucid
@@ -138,23 +135,36 @@ zi light hlissner/zsh-autopair
 
 # --- Final plugins (completions & helpers) ---
 
-# Extra completions
-zi light zsh-users/zsh-completions
+# Extra completions (deferred — only needed at first Tab press)
+zi ice wait lucid; zi light zsh-users/zsh-completions
 
 # Autosuggestions (you already configure ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE above)
 # zi light zsh-users/zsh-autosuggestions
 # Autosuggestions
-zinit wait lucid atload'_zsh_autosuggest_start' light-mode for \
+zinit wait lucid atload'unset ZSH_AUTOSUGGEST_USE_ASYNC; _zsh_autosuggest_start' light-mode for \
     zsh-users/zsh-autosuggestions
 
+# zsh-patina must load BEFORE history-substring-search so its _zsh_highlight
+# shim is already defined when history-substring-search initializes. Without
+# this ordering, history-substring-search registers its own competing
+# zle-line-pre-redraw hooks and the two plugins conflict, causing syntax
+# highlighting to not update after selecting a history entry.
+zinit ice as"program" from"gh-r" pick"zsh-patina-*/zsh-patina" atload'eval "$(zsh-patina activate)"'
+zinit light michel-kraemer/zsh-patina
+
 # History substring search (matches your keybindings)
-zi light zsh-users/zsh-history-substring-search
+zinit light 'zsh-users/zsh-history-substring-search'
 
 ##################
 #      FZF      ##
 ##################
-# Load FZF integration if available
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# Cache fzf shell integration to avoid process substitution fork on every startup
+_fzf_cache="${XDG_CACHE_HOME:-$HOME/.cache}/fzf-init.zsh"
+if [[ ! -f "$_fzf_cache" ]] && (( $+commands[fzf] )); then
+  fzf --zsh >| "$_fzf_cache"
+fi
+[[ -f "$_fzf_cache" ]] && source "$_fzf_cache"
+unset _fzf_cache
 
 # FZF options
 export FZF_DEFAULT_OPTS='--tiebreak=end'
@@ -180,35 +190,23 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
 "
 
 # Set FZF command based on available tools
-if type fd &> /dev/null; then
+if (( $+commands[fd] )); then
 	export FZF_DEFAULT_COMMAND="fd --type file --color=always"
 	export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS} --ansi"
-elif type rg &> /dev/null; then
+elif (( $+commands[rg] )); then
 	export FZF_DEFAULT_COMMAND='rg -p ~/.gitignore -g ""'
 fi
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 
 ##################
-#   COMPLETION   ##
-##################
-# Load and optimize completions FIRST (before tools that add completions)
-autoload -Uz compinit && compinit
-if [[ ! ~/.zcompdump.zwc -nt ~/.zcompdump ]]; then
-  zcompile -R -- ~/.zcompdump.zwc ~/.zcompdump
-fi
-
-##################
 #    TOOL INIT   ##
 ##################
-# Initialize development environment tools AFTER compinit
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-eval "$(jenv init -)"
-
-# Initialize zoxide AFTER compinit to ensure completions work
-# Using --cmd cd to hijack the cd command
-eval "$(zoxide init --cmd cd zsh)"
+# zoxide must be deferred with `wait` so its compdef call runs AFTER ez-compinit's
+# run-compinit precmd hook has fired and the real compdef is active. If eval'd
+# synchronously during .zshrc, compinit overwrites the __zoxide_z_complete
+# binding for `cd` when it registers its own _cd completion.
+zinit wait lucid as'null' atload'eval "$(zoxide init --cmd cd zsh)"' for zdharma-continuum/null
 
 
 ##################
@@ -217,8 +215,11 @@ eval "$(zoxide init --cmd cd zsh)"
 # Load Powerlevel10k configuration
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Performance tweaks
-# unset ZSH_AUTOSUGGEST_USE_ASYNC
-
+# Disable async suggestion fetching — prevents race where POSTDISPLAY is
+# momentarily empty between fetch and render, causing Right Arrow / End to
+# not accept the visible ghost text
 # opencode
 export PATH=/Users/maor/.opencode/bin:$PATH
+
+# analyze.sh completion (scripts/remote_rerun/completions)
+# Note: fpath for ~/.zsh/completions is added before ez-compinit above

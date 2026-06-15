@@ -151,8 +151,13 @@ return {
   },
   {
     'tzachar/highlight-undo.nvim',
+    -- Load after startup so it never attaches to the startup dashboard buffer
+    -- (attaching would flash a full-screen highlight on every dashboard update).
+    -- The dashboard is already open/current by VeryLazy, so no BufEnter fires
+    -- for it; files opened afterward still attach normally.
+    event = 'VeryLazy',
     opts = {
-      ignored_filetypes = { 'neo-tree', 'fugitive', 'TelescopePrompt', 'mason', 'lazy' },
+      ignored_filetypes = { 'neo-tree', 'fugitive', 'TelescopePrompt', 'mason', 'lazy', 'snacks_dashboard' },
     },
   },
   {

@@ -1,87 +1,11 @@
----@diagnostic disable: missing-fields
-local function setup()
-  -- Install all parsers efficiently
-  local all_parsers = {
-    'asm',
-    'awk',
-    'bash',
-    'bibtex',
-    'c',
-    'cmake',
-    'cpp',
-    'css',
-    'csv',
-    'diff',
-    'dot',
-    'git_config',
-    'git_rebase',
-    'gitcommit',
-    'gpg',
-    'graphql',
-    'html',
-    'htmldjango',
-    'http',
-    'ispc',
-    'java',
-    'javascript',
-    'jinja',
-    'jinja_inline',
-    'json',
-    'latex',
-    'lua',
-    'make',
-    'markdown',
-    'markdown_inline',
-    'matlab',
-    'nginx',
-    'passwd',
-    'pem',
-    'puppet',
-    'python',
-    'regex',
-    'rust',
-    'sql',
-    'ssh_config',
-    'strace',
-    'tmux',
-    'toml',
-    'tsv',
-    'vimdoc',
-    'xml',
-    'yaml',
-    'zig',
-  }
-
-  require('nvim-treesitter').install(all_parsers)
-
-  -- Optimize autocmd for treesitter activation
-  local ts_au = vim.api.nvim_create_augroup('TsAu', { clear = true })
-  vim.api.nvim_create_autocmd('FileType', {
-    group = ts_au,
-    pattern = { '*' },
-    callback = function(args)
-      local ft = args.match
-      -- Cache parser check for performance
-      local parsers = require('nvim-treesitter.parsers')
-      if parsers[ft] ~= nil then
-        require('nvim-treesitter').install({ ft })
-        vim.treesitter.start()
-      end
-    end,
-  })
-end
-
 return {
   {
-    'nvim-treesitter/nvim-treesitter',
-    lazy = false,
-    build = ':TSUpdate',
-    opts = setup,
-    branch = 'main',
+    'arborist-ts/arborist.nvim',
+    opts = {},
   },
   {
     'nvim-treesitter/nvim-treesitter-textobjects',
-    dependencies = 'nvim-treesitter/nvim-treesitter',
+    dependencies = 'arborist-ts/arborist.nvim',
     branch = 'main',
     event = 'VeryLazy',
     opts = {
@@ -90,6 +14,22 @@ return {
       },
     },
     keys = {
+      {
+        '<leader>a',
+        function()
+          require('nvim-treesitter-textobjects.swap').swap_next('@parameter.inner')
+        end,
+        mode = { 'n' },
+        desc = 'swam next',
+      },
+      {
+        '<leader>A',
+        function()
+          require('nvim-treesitter-textobjects.swap').swap_previous('@parameter.inner')
+        end,
+        mode = { 'n' },
+        desc = 'swam prev',
+      },
       {
         'af',
         function()
@@ -120,19 +60,6 @@ return {
       },
     },
   },
-  -- {
-  --   'windwp/nvim-ts-autotag',
-  --   dependencies = 'nvim-treesitter/nvim-treesitter',
-  --   config = function()
-  --     require('nvim-ts-autotag').setup({
-  --       autotag = {
-  --         enable = true,
-  --       },
-  --     })
-  --   end,
-  --   lazy = true,
-  --   event = 'VeryLazy',
-  -- },
   {
     'm-demare/hlargs.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
@@ -155,22 +82,14 @@ return {
     end,
   },
   {
-    'andymass/vim-matchup',
-    dependencies = { 'nvim-treesitter/nvim-treesitter' },
-    config = function()
-      vim.g.matchup_delim_stopline = 30000
-      vim.g.matchup_matchparen_deferred = 5
-    end,
-  },
-  {
     'David-Kunz/treesitter-unit',
     event = 'VeryLazy',
   },
 
-  {
-    'hiphish/rainbow-delimiters.nvim',
-    event = 'VeryLazy',
-  },
+  -- {
+  --   'hiphish/rainbow-delimiters.nvim',
+  --   event = 'VeryLazy',
+  -- },
   {
     'nvim-treesitter/nvim-treesitter-context',
     event = 'VeryLazy',

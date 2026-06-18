@@ -24,6 +24,14 @@ return {
     'tpope/vim-repeat',
     event = 'VeryLazy',
   },
+  {
+    'andymass/vim-matchup',
+    dependencies = { 'nvim-treesitter/nvim-treesitter' },
+    config = function()
+      vim.g.matchup_delim_stopline = 30000
+      vim.g.matchup_matchparen_deferred = 5
+    end,
+  },
   { 'vim-scripts/dbext.vim', ft = 'sql', enabled = false },
   {
     'wellle/targets.vim',

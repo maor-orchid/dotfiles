@@ -11,8 +11,9 @@ source "${ZINIT_HOME}/zinit.zsh"
 #    EXPORTS    ##
 ##################
 export BAT_THEME=tokyonight_night
-export PATH="$HOME/.dotnet/tools:$HOME/bin:$HOME/.fzf/bin:/opt/homebrew/opt/curl/bin:$PATH:/Users/maor/.local/bin"
-export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,underline,bold"
+export PATH="$HOME/.dotnet/tools:$HOME/bin:$HOME/.fzf/bin:/opt/homebrew/opt/curl/bin:$PATH:$HOME/.local/bin:$HOME/.opencode/bin"
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245,bold,underline"
+export HISTORY_SUBSTRING_SEARCH_FUZZY=true
 export HISTFILE=~/.zsh_history
 export HISTSIZE=100000
 export SAVEHIST=100000
@@ -92,23 +93,16 @@ zi light mattmc3/ez-compinit
 
 # --- Oh My Zsh plugins (via OMZ:: snippets, no OMZ install needed) ---
 
-zi snippet OMZ::plugins/sudo
-zi snippet OMZ::plugins/ssh-agent
+zi ice wait lucid; zi snippet OMZ::plugins/sudo
+zi ice wait lucid; zi snippet OMZ::plugins/ssh-agent
 
 # Deferred — not needed before first prompt
 zi ice wait lucid; zi snippet OMZ::plugins/docker-compose
 zi ice wait lucid; zi snippet OMZ::plugins/fancy-ctrl-z
 
-# Docker completion — generated once and cached; no OMZ snippet needed
-zinit ice wait lucid atload'
-  if (( $+commands[docker] )) && [[ ! -f "${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions/_docker" ]]; then
-    mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions"
-    docker completion zsh >| "${XDG_CACHE_HOME:-$HOME/.cache}/zinit/completions/_docker"
-  fi
-' for zdharma-continuum/null
-
-# sunlei/zsh-ssh, specific file
-zi ice pick"zsh-ssh.zsh"
+# sunlei/zsh-ssh, specific file — only provides `ssh` host completion, needed
+# at first Tab at the earliest, so defer it off the startup path.
+zi ice wait lucid pick"zsh-ssh.zsh"
 zi light sunlei/zsh-ssh
 
 # --- Theme: powerlevel10k ---
@@ -123,11 +117,6 @@ zi light romkatv/powerlevel10k
 zi light Aloxaf/fzf-tab
 
 # --- Lazy-loaded plugins ---
-
-# fast-syntax-highlighting (Antidote had kind:defer)
-# zi ice wait lucid
-# zi light zdharma-continuum/fast-syntax-highlighting
-#
 
 # zsh-autopair (also kind:defer)
 zi ice wait lucid
@@ -202,11 +191,17 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 ##################
 #    TOOL INIT   ##
 ##################
-# zoxide must be deferred with `wait` so its compdef call runs AFTER ez-compinit's
-# run-compinit precmd hook has fired and the real compdef is active. If eval'd
-# synchronously during .zshrc, compinit overwrites the __zoxide_z_complete
-# binding for `cd` when it registers its own _cd completion.
-zinit wait lucid as'null' atload'eval "$(zoxide init --cmd cd zsh)"' for zdharma-continuum/null
+# zoxide must be initialized AFTER ez-compinit has run compinit, otherwise
+# compinit's default `_cd` overrides zoxide's `compdef __zoxide_z_complete cd`
+# and `cd <TAB>` loses zoxide's frecency completion (verified). A one-shot
+# precmd hook (registered after ez-compinit) runs on the first prompt, right
+# after run-compinit — no zinit `null` carrier needed.
+autoload -Uz add-zsh-hook
+_zoxide_init() {
+  eval "$(zoxide init --cmd cd zsh)"
+  add-zsh-hook -d precmd _zoxide_init
+}
+add-zsh-hook precmd _zoxide_init
 
 
 ##################

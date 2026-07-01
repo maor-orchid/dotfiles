@@ -85,11 +85,10 @@ return {
     'David-Kunz/treesitter-unit',
     event = 'VeryLazy',
   },
-
-  -- {
-  --   'hiphish/rainbow-delimiters.nvim',
-  --   event = 'VeryLazy',
-  -- },
+  {
+    'hiphish/rainbow-delimiters.nvim',
+    event = 'VeryLazy',
+  },
   {
     'nvim-treesitter/nvim-treesitter-context',
     event = 'VeryLazy',
